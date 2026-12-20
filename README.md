@@ -91,6 +91,10 @@ python -m unittest discover -s tests -v
 
 These tests check profile inputs, contour endpoints, symmetry and reference integrity. They do not replace NX verification. The optional skill mentions the historical DesignCenter workspace; those files are not build inputs.
 
-## Scope
+## About the project and sources
 
-Independent `CAD_PROPOSAL` based on reference imagery and estimated geometry. No manufacturer affiliation, manufacturing dimensions, airworthiness or aerodynamic claims. The generator retains the spline construction used for the accepted V4.3 shape. It is not a fully expression-driven NX model. No Siemens software, licenses, third-party drawings or model binaries are included.
+This is an experimental CAD project based on publicly available information online.
+
+- **Overall shape:** BEA, [Appendix 1: Three-angle view of Concorde (PDF)](https://bea.aero/fileadmin/documents/docspa/2000/f-sc000725a/pdf/appendix1p.pdf), published separately from the [F-BTSC final report (PDF)](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf).
+- **Dimensions and structure:** Heritage Concorde, [Airframe Dimensions](https://www.heritageconcorde.com/airframe-dimensions) and [Airframe Structure](https://www.heritageconcorde.com/airframe-structure).
+- **Nose profile:** Heritage Concorde, [Concorde Nose and Visor Design and Manufacture](https://www.heritageconcorde.com/nose-and-visor-design-and-manufacture).

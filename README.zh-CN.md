@@ -87,6 +87,10 @@ V4.3 用 57 个闭合截面一次放样，再按 1.4 mm 抽壳。机身侧外壁
 
 用 Python 3.10+ 执行 `python -m unittest discover -s tests -v`，无需第三方依赖。离线测试核对输入和轮廓，不能代替 NX 实体检查。项目内 `.agents/skills/nxopen-cad` 仅供兼容的 AI 工具按需读取，历史案例中引用的本机工作区不是构建依赖。
 
-## 边界
+## 项目说明与资料来源
 
-独立外形探索，非官方工程图、非制造或飞行依据。截面表与形状规律按 V4.3 冻结；保留既有样条算法以复现结果，并不意味着全部尺寸均可直接在 NX 表达式中编辑。仓库不包含 NX、许可证、第三方图纸或模型二进制文件。
+本项目仅为 CAD 建模实验，参考资料来自互联网上的公开信息。
+
+- **整机外形**：法国航空事故调查局（BEA）[附录 1：协和式客机三视图（PDF）](https://bea.aero/fileadmin/documents/docspa/2000/f-sc000725a/pdf/appendix1p.pdf)，与 [F-BTSC 最终调查报告正文（PDF）](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf) 分开发布。
+- **机体尺寸与结构**：Heritage Concorde 的[机体尺寸表](https://www.heritageconcorde.com/airframe-dimensions)和[机体结构说明](https://www.heritageconcorde.com/airframe-structure)。
+- **机鼻轮廓**：Heritage Concorde 的[机鼻与遮罩设计及制造](https://www.heritageconcorde.com/nose-and-visor-design-and-manufacture)。
