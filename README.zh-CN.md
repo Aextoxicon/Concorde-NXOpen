@@ -94,3 +94,4 @@ V4.3 用 57 个闭合截面一次放样，再按 1.4 mm 抽壳。机身侧外壁
 - **整机外形**：法国航空事故调查局（BEA）[附录 1：协和式客机三视图（PDF）](https://bea.aero/fileadmin/documents/docspa/2000/f-sc000725a/pdf/appendix1p.pdf)，与 [F-BTSC 最终调查报告正文（PDF）](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf) 分开发布。
 - **机体尺寸与结构**：Heritage Concorde 的[机体尺寸表](https://www.heritageconcorde.com/airframe-dimensions)和[机体结构说明](https://www.heritageconcorde.com/airframe-structure)。
 - **机鼻轮廓**：Heritage Concorde 的[机鼻与遮罩设计及制造](https://www.heritageconcorde.com/nose-and-visor-design-and-manufacture)。
+- **舱门与舷窗**：[资料核查与未决尺寸](docs/cabin-openings.zh-CN.md) · [English](docs/cabin-openings.md)。机场资料列明左 1 门轴线距机鼻 12.65 m，并非 NX 站位。研究记录不改变 V4.3 默认构建。

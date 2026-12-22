@@ -4,6 +4,8 @@
 
 ## Inputs / 输入
 
+[Door and window evidence](cabin-openings.md) · [舱门与舷窗证据](cabin-openings.zh-CN.md). These are research notes, not validation thresholds or automatic inputs for the frozen exterior. A successful CAD fit does not authenticate the door layout.
+
 `parameters/aircraft.json` holds the section tables. The profile laws, split stations, trim tools and assembly layout live in `src/`. No earlier version is executed. Changing tables alone does not guarantee valid geometry.
 
 | Table | Columns, in order |
