@@ -3,7 +3,8 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from layout import windows,doors,fittings
+from layout import windows,doors,fittings,configuration
+import cockpit
 
 
 class CabinTests(unittest.TestCase):
@@ -30,16 +31,49 @@ class CabinTests(unittest.TestCase):
             for a,b in zip(profiles,profiles[1:]):
                 self.assertGreater(b.z-a.z-(a.width+b.width)/2,0)
 
-    def test_port_fit_only_moves_heads(self):
-        before,after = list(doors()),list(doors(True))
-        self.assertEqual(len(after),6)
-        self.assertEqual([a.label for a,b in zip(before,after) if a!=b],['PortFront','PortMiddle'])
-        for a,b in zip(before,after):
-            self.assertEqual((a.side,a.z,a.width,a.radius),(b.side,b.z,b.width,b.radius))
-            for old,new in zip((a.enlarge(24),*fittings(a)),(b.enlarge(24),*fittings(b))):
-                self.assertEqual(old.y-old.height/2,new.y-new.height/2)
-                self.assertEqual(old.height-new.height,186 if a!=b else 0)
-        self.assertEqual(after[0].y+after[0].height/2,1385)
+    def test_default_copies_right_profiles_to_left(self):
+        specs=list(doors())
+        self.assertEqual(len(specs),6)
+        for key in ('Front','Middle','Exit'):
+            port=next(s for s in specs if s.label=='Port'+key)
+            stbd=next(s for s in specs if s.label=='Stbd'+key)
+            self.assertEqual((port.z,port.y,port.width,port.height,port.radius),
+                             (stbd.z,stbd.y,stbd.width,stbd.height,stbd.radius))
+            self.assertEqual(port.side,-stbd.side)
+
+    def test_original_and_portfit_modes_remain_available(self):
+        original={s.label:s for s in doors('original')}
+        portfit={s.label:s for s in doors('port-fit')}
+        default={s.label:s for s in doors()}
+        self.assertEqual((original['PortFront'].width,original['PortFront'].height),(762,1676))
+        self.assertEqual((original['PortMiddle'].width,original['PortMiddle'].height),(762,1676))
+        self.assertEqual((portfit['PortFront'].width,portfit['PortFront'].height),(762,1490))
+        self.assertEqual((portfit['PortMiddle'].width,portfit['PortMiddle'].height),(762,1490))
+        for key in ('Front','Middle','Exit'):
+            self.assertEqual(original['Stbd'+key],default['Stbd'+key])
+            self.assertEqual(portfit['Stbd'+key],default['Stbd'+key])
+
+    def test_glazing_is_opt_in(self):
+        self.assertEqual(configuration([]),('copy-right','Concorde_MirroredDoors.prt','CM_'))
+        self.assertEqual(configuration(['glazed']),('copy-right','Concorde_Cockpit.prt','CG_'))
+        with self.assertRaises(ValueError):configuration(['original','glazed'])
+
+    def test_glazing_profiles(self):
+        from itertools import combinations
+        panes=dict(cockpit.profiles())
+        self.assertEqual(len(panes),10)
+        self.assertEqual(len(set(cockpit.names())),20)
+        for key in cockpit.PANES:
+            self.assertEqual(panes['Port'+key],[(-x,z) for x,z in reversed(panes['Stbd'+key])])
+        def margins(p,q):
+            for (x,z),(u,v) in zip(p,p[1:]+p[:1]):
+                yield [(u-x)*(b-z)-(v-z)*(a-x) for a,b in q]
+        for loop in panes.values():
+            self.assertTrue(all(min(m)>=0 for m in margins(loop,loop)))
+            for d,e in ((0,.6),(.6,12),(12,13)):
+                self.assertTrue(all(min(m)>0 for m in margins(cockpit.inset(loop,d),cockpit.inset(loop,e))))
+        for a,b in combinations(panes.values(),2):
+            self.assertTrue(any(max(m)<0 for m in [*margins(a,b),*margins(b,a)]))
 
 
 if __name__=='__main__':unittest.main()

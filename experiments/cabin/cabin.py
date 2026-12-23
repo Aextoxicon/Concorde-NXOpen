@@ -13,13 +13,13 @@ from windows import session, nx, uf, check
 source=Path(sys.argv[1]).resolve()
 dest=Path(sys.argv[2]).resolve()
 dest.mkdir(parents=True, exist_ok=True)
-port_fit='port-fit' in sys.argv[3:]
+door_mode,assembly_name,prefix=layout.configuration(sys.argv[3:])
+glazed='glazed' in sys.argv[3:]
 
 
 def path(key):
-    if port_fit:
-        return dest/('Concorde_PortFit.prt' if key=='All' else 'CP_'+key+'.prt')
-    return dest/('Concorde_Cabin.prt' if key=='All' else 'CC_'+key+'.prt')
+    assembly=assembly_name
+    return dest/(assembly if key=='All' else prefix+key+'.prt')
 
 
 build.path=path
@@ -28,7 +28,7 @@ build.path=path
 def trim(p, spec, label, keep=False):
     mm=p.UnitCollection.FindObject('MilliMeter')
     values={'Width':spec.width, 'Height':spec.height, 'Radius':spec.radius, 'Y':spec.y, 'Z':spec.z}
-    if port_fit and spec.label in layout.PORT_FIT_LABELS:
+    if door_mode=='port-fit' and spec.label in layout.PORT_FIT_LABELS:
         if not any(e.Name=='PortRise' for e in p.Expressions):
             p.Expressions.CreateWithUnits('PortRise='+str(layout.PORT_FIT_HEIGHT),mm)
             p.Expressions.CreateWithUnits('PortSill=-105',mm)
@@ -93,11 +93,14 @@ def shell():
     check(not path('Fuselage').exists(),'Existing output')
     part,st=session.Parts.OpenBaseDisplay(str(source/'CW_Fuselage.prt'))
     check(st.NumberUnloadedParts==0,'Incomplete window shell');st.Dispose()
-    for spec in layout.doors(port_fit):
+    for spec in layout.doors(door_mode):
         trim(part,spec.enlarge(24),spec.label)
         print('door opened',spec.label,len(list(part.Bodies)[0].GetFaces()),flush=True)
     body,=part.Bodies
     check(len(body.GetFaces())==846+6*8 and body.IsSolidBody,'Door topology')
+    if glazed:
+        import cockpit
+        cockpit.openings(part)
     part.ModelingViews.WorkView.Fit()
     part.SaveAs(str(path('Fuselage'))).Dispose()
 
@@ -127,22 +130,30 @@ def assemble():
             with (source/('CW_'+k+'.prt')).open('rb') as src,path(k).open('xb') as dst:
                 shutil.copyfileobj(src,dst)
         build.assembly(prefix+'Nacelle',children)
-    build.assembly('Doors',[d.label+r for d in layout.doors(port_fit) for r in ('Frame','Panel')])
-    build.assembly('All',['Fuselage',*fixed,'L_Nacelle','R_Nacelle','LWindows','RWindows','Doors'])
+    build.assembly('Doors',[d.label+r for d in layout.doors(door_mode) for r in ('Frame','Panel')])
+    roots=['Fuselage',*fixed,'L_Nacelle','R_Nacelle','LWindows','RWindows','Doors']
+    if glazed:
+        import cockpit
+        build.assembly('Cockpit',cockpit.names())
+        roots.append('Cockpit')
+    build.assembly('All',roots)
 
 
 if __name__=='__main__':
     check(session.Parts.Work is None and source!=dest,'Expected independent output')
     for mode in sys.argv[3:]:
-        if mode=='port-fit':continue
+        if mode in ('copy-right','port-fit','original','glazed'):continue
         if mode in ('L','R'):
             seed=next(a for a in layout.windows() if a.label==mode)
             for frame in (True,False):insert(seed,frame)
         elif mode=='doors':
-            for d in layout.doors(port_fit):
+            for d in layout.doors(door_mode):
                 for frame in (True,False):
                     if not path(d.label+('Frame' if frame else 'Panel')).exists():insert(d,frame)
         elif mode=='shell':shell()
         elif mode=='rows':make_rows()
+        elif mode=='windscreen' and glazed:
+            import cockpit
+            cockpit.make(color)
         elif mode=='assembly':assemble()
         else:raise ValueError(mode)

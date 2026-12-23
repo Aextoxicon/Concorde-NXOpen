@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md) · [Validation and data](docs/validation.md)
 
+**Final cabin configuration:** [Concorde Cockpit](experiments/cabin/README.md) with mirrored doors, raised visor and cockpit side windows. Run `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` in a fresh output location. Open `assembly/Concorde_Cockpit.prt` with all 55 PRT files together. The V4.3 exterior below remains the base model.
+
 ## What does this repository do?
 
 It turns [numeric cross-sections](parameters/aircraft.json) into a static Concorde exterior assembly using **Siemens NXOpen Python journals**. One NX process builds the parts and assemblies. A second process reopens the files and checks references, dimensions, wing and fin root fit, and solid interference.
@@ -98,4 +100,4 @@ This is an experimental CAD project based on publicly available information onli
 - **Overall shape:** BEA, [Appendix 1: Three-angle view of Concorde (PDF)](https://bea.aero/fileadmin/documents/docspa/2000/f-sc000725a/pdf/appendix1p.pdf), published separately from the [F-BTSC final report (PDF)](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf).
 - **Dimensions and structure:** Heritage Concorde, [Airframe Dimensions](https://www.heritageconcorde.com/airframe-dimensions) and [Airframe Structure](https://www.heritageconcorde.com/airframe-structure).
 - **Nose profile:** Heritage Concorde, [Concorde Nose and Visor Design and Manufacture](https://www.heritageconcorde.com/nose-and-visor-design-and-manufacture).
-- **Doors and windows:** [Evidence and unresolved dimensions](docs/cabin-openings.md) · [中文](docs/cabin-openings.zh-CN.md). The airport guide gives a 12.65 m nose-to-door distance for the first left door, not an NX station. These research notes do not change the frozen V4.3 build.
+- **Doors, windows and windshield:** [Evidence and unresolved dimensions](docs/cabin-openings.md) · [中文](docs/cabin-openings.zh-CN.md). The airport guide gives a 12.65 m nose-to-door distance for the first left door; the 1967 basic specification separately gives FR13–15 and FR38–40 for the port passenger doors. Neither is a direct production NX coordinate. The [cabin experiment](experiments/cabin/README.md) defaults to mirrored doors without cockpit glazing. Use `-Windscreen` for the photo-based raised visor and cockpit side windows. Neither option alters V4.3.

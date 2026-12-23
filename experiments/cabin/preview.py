@@ -12,20 +12,25 @@ def select_scene(directory):
     meshes={}
 
 
-def render(w,h,center,span,sign,tilt=0,full=False):
+def render(w,h,center,span,sign,tilt=0,full=False,yaw=0):
     w*=2;h*=2
     depth=np.full((h,w),-1e9)
     img=np.full((h,w,3),[239,244,247],dtype='uint8')
     ids=np.zeros((h,w),dtype='int32')
     px=w/span
     sn,cs=np.sin(tilt),np.cos(tilt)
+    sy,cy=np.sin(yaw),np.cos(yaw)
     for i,(key,(name,dz)) in enumerate(audit['scene'].items(),1):
         if not full and name not in ('Fuselage','Fin') and not name.endswith(('Glass','Panel','Frame')):continue
         lo,hi=audit['bounds'][key]
-        if hi[2]<center[0]-span/2 or lo[2]>center[0]+span/2 or (not full and sign*lo[0]<0 and sign*hi[0]<0):continue
+        if yaw:
+            if lo[2]>14000:continue
+        elif hi[2]<center[0]-span/2 or lo[2]>center[0]+span/2 or (not full and sign*lo[0]<0 and sign*hi[0]<0):continue
         if name not in meshes:
             meshes[name]=np.fromfile(root/'mesh'/(name+'.stl'),dtype='(3,)f4,(3,3)f4,u2',offset=84)['f1'].astype(float)
-        m=meshes[name];qz=m[:,:,2]+dz-center[0];q=np.stack([qz*px+w/2,(center[1]-m[:,:,1]*cs+sign*sn*m[:,:,0])*px+h/2,sign*m[:,:,0]*cs+sn*m[:,:,1]],axis=2)
+        m=meshes[name];qz=m[:,:,2]+dz-center[0];qx=sign*m[:,:,0]
+        depth_axis=qx*cy-qz*sy
+        q=np.stack([(qz*cy+qx*sy)*px+w/2,(center[1]-m[:,:,1]*cs+sn*depth_axis)*px+h/2,depth_axis*cs+sn*m[:,:,1]],axis=2)
         color=[164,193,213]
         if name.endswith('Frame'):color=[51,78,90]
         elif name.endswith('Glass'):color=[22,107,139]
@@ -34,7 +39,7 @@ def render(w,h,center,span,sign,tilt=0,full=False):
         elif name=='Fin':color=[118,152,179]
         elif '_' in name:color=[99,135,152]
         norm=np.cross(m[:,1]-m[:,0],m[:,2]-m[:,0]);norm/=np.maximum(1e-12,np.linalg.norm(norm,axis=1))[:,None]
-        norm*=np.sign(norm[:,0:1]*sign*cs+sn*norm[:,1:2]);light=np.clip(norm@np.array([.6*sign,.72,-.33]),0,1)
+        norm*=np.sign(norm[:,0:1]*sign*cs*cy+sn*norm[:,1:2]-norm[:,2:3]*cs*sy);light=np.clip(norm@np.array([.6*sign,.72,-.33]),0,1)
         rgb=np.clip(np.array(color)*(.45+.57*light[:,None]),0,255).astype('uint8')
         bounds=np.c_[np.ceil(q[:,:,:2].min(1)),np.floor(q[:,:,:2].max(1))].astype(int);bounds[:,:2]=np.maximum(bounds[:,:2],0);bounds[:,2:]=np.minimum(bounds[:,2:],[w-1,h-1])
         for j in np.flatnonzero((bounds[:,2]>=bounds[:,0])&(bounds[:,3]>=bounds[:,1])):
@@ -53,7 +58,7 @@ def overview():
     def title(x,y,text,size=25,c='#18384d'):
         g.text((x,y),text,font=ImageFont.truetype('segoeuib.ttf',size),fill=c)
 
-    g.rectangle((0,0,1800,90),fill='#153247');title(35,18,'CONCORDE    /    CABIN DETAIL',36,'white');title(1270,29,'105 WINDOWS    +    6 DOOR SETS',25,'#98d8d3')
+    g.rectangle((0,0,1800,90),fill='#153247');title(35,18,'CONCORDE    /    CABIN DETAIL',36,'white');title(1100,32,'105 WINDOWS  ·  6 DOORS',20,'#98d8d3')
     im.paste(render(1760,292,(30830,2100),65000,-1,0,True),(20,98))
     for x,label,z,width,sign in [(28,'01   PORT   /   FRONT',15400,3250,-1),(620,'02   PORT   /   MIDDLE',28100,3500,-1),(1212,'03   PORT   /   AFT EXIT',46600,3200,-1)]:
         title(x,405,label);im.paste(render(558,400,(z,620),width,sign),(x,462))
@@ -63,6 +68,19 @@ def overview():
     im.save(root/'cabin.png')
 
 
+def nose():
+    im=Image.new('RGB',(1500,1100),'#eff4f7');g=ImageDraw.Draw(im)
+    g.rectangle((0,0,1500,74),fill='#153247')
+    g.text((24,15),'CONCORDE    /    NOSE UP     •     VISOR + COCKPIT',font=ImageFont.truetype('segoeuib.ttf',30),fill='white')
+    im.paste(render(1500,445,(8200,-180),16400,-1,0,True),(0,75))
+    for x,label,yaw,tilt in [(12,'PORT   /   PROFILE',0,0),(758,'FORWARD   /   OBLIQUE',60,22)]:
+        g.text((x+10,535),label,font=ImageFont.truetype('segoeuib.ttf',22),fill='#153247')
+        im.paste(render(730,450,(7280,210),5500,-1,np.deg2rad(tilt),True,np.deg2rad(yaw)),(x,578))
+    g.text((24,1045),'NX mesh   /   Image-based visual study   /   Not production dimensions',font=ImageFont.truetype('segoeui.ttf',23),fill='#153247')
+    im.save(root/'nose.png')
+
+
 if __name__=='__main__':
     select_scene(sys.argv[1])
-    overview()
+    if 'cockpit' in audit:nose()
+    else:overview()

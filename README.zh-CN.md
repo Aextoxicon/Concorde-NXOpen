@@ -2,6 +2,8 @@
 
 [English](README.md) · [参数与验证方法](docs/validation.md)
 
+**最终交付构型：[Concorde Cockpit 驾驶舱版](experiments/cabin/README.md)**，包含镜像舱门、升起的透明罩和驾驶舱侧窗。用 `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` 在新目录复现。打开 `assembly/Concorde_Cockpit.prt`，全部 55 个 PRT 需放在一起。下文 V4.3 为基础外形。
+
 ## 这个仓库做什么？
 
 用 **Siemens NXOpen Python Journal** 把[截面参数](parameters/aircraft.json)变成可在 NX 中打开的协和式客机静态外形装配。第一个 NX 进程构建零件和装配；第二个进程从磁盘重开，检查零件引用、几何尺寸、翼根贴合和整机干涉。
@@ -94,4 +96,4 @@ V4.3 用 57 个闭合截面一次放样，再按 1.4 mm 抽壳。机身侧外壁
 - **整机外形**：法国航空事故调查局（BEA）[附录 1：协和式客机三视图（PDF）](https://bea.aero/fileadmin/documents/docspa/2000/f-sc000725a/pdf/appendix1p.pdf)，与 [F-BTSC 最终调查报告正文（PDF）](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf) 分开发布。
 - **机体尺寸与结构**：Heritage Concorde 的[机体尺寸表](https://www.heritageconcorde.com/airframe-dimensions)和[机体结构说明](https://www.heritageconcorde.com/airframe-structure)。
 - **机鼻轮廓**：Heritage Concorde 的[机鼻与遮罩设计及制造](https://www.heritageconcorde.com/nose-and-visor-design-and-manufacture)。
-- **舱门与舷窗**：[资料核查与未决尺寸](docs/cabin-openings.zh-CN.md) · [English](docs/cabin-openings.md)。机场资料列明左 1 门轴线距机鼻 12.65 m，并非 NX 站位。研究记录不改变 V4.3 默认构建。
+- **舱门、舷窗与挡风玻璃**：[资料核查与未决尺寸](docs/cabin-openings.zh-CN.md) · [English](docs/cabin-openings.md)。机场资料列明左 1 门轴线距机鼻 12.65 m；1967 基本型规格另给出左侧两扇乘客门的框号带 FR13–15 与 FR38–40。两者都不是直接适用于量产机的 NX 毫米坐标。独立[客舱细化实验](experiments/cabin/README.md)默认恢复镜像门、不加驾驶舱玻璃。`-Windscreen` 另建按图估算的升起式透明罩与驾驶舱侧窗。两种构型都不改变 V4.3。

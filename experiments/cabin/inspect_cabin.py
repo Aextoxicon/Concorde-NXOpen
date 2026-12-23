@@ -13,9 +13,9 @@ from windows import session, uf, nx, check
 
 folder=Path(sys.argv[1]).resolve()
 out=folder.parent
-port_fit='port-fit' in sys.argv[2:]
-main=folder/('Concorde_PortFit.prt' if port_fit else 'Concorde_Cabin.prt')
-prefix='CP_' if port_fit else 'CC_'
+door_mode,main_name,prefix=layout.configuration(sys.argv[2:])
+glazed='glazed' in sys.argv[2:]
+main=folder/main_name
 identity=[float(i%5==0) for i in range(16)]
 
 
@@ -49,7 +49,7 @@ def mesh(body,name):
 def read(part):
     bodies={};boxes={};prototypes={};files={main.name};scene={}
     top_list=part.ComponentAssembly.RootComponent.GetChildren()
-    check(len(top_list)==9,'Unexpected top-level count')
+    check(len(top_list)==9+int(glazed),'Unexpected top-level count')
     for top in top_list:
         top.Prototype.LoadThisPartFully()
         check(not top.IsSuppressed and Path(top.Prototype.FullPath).parent==folder,top.Name)
@@ -64,13 +64,19 @@ def read(part):
                 check(all(not f.GetFeatureErrorMessages() and not f.Suppressed for f in p.Features),name)
                 prototypes[name]=p
             b,=p.Bodies;occ=c.FindOccurrence(b)
-            check(occ.IsOccurrence and b.IsSolidBody,tag)
+            check(occ.IsOccurrence and b.IsSolidBody and bool(b.GetFaces()),tag)
             bodies[tag]=occ;boxes[tag]=measure(occ)
             pos,m=c.GetPosition()
             check(abs(m.Xx-1)+abs(m.Yy-1)+abs(m.Zz-1)<1e-6 and abs(pos.X)+abs(pos.Y)<1e-6,tag)
             scene[tag]=[name,pos.Z]
+    extra=0
+    if glazed:
+        import cockpit
+        extra=len(cockpit.names())
+        check(set(cockpit.names())<=bodies.keys(),'Missing cockpit parts')
     print('Read',len(files),'parts',len(bodies),'solids',flush=True)
-    check(len(bodies)==234 and len(files)==34 and len(prototypes)==28,(len(files),len(bodies),len(prototypes)))
+    check(len(bodies)==234+extra and len(files)==34+extra+int(glazed) and len(prototypes)==28+extra,
+          (len(files),len(bodies),len(prototypes)))
     return bodies,boxes,files,scene
 
 
@@ -78,7 +84,7 @@ def seats(bodies,boxes):
     shell=bodies['Fuselage'];results=[]
     for side in ('L','R','doors'):
         doors=side=='doors'
-        seq=layout.doors(port_fit) if doors else (w for w in layout.windows() if w.label==side)
+        seq=layout.doors(door_mode) if doors else (w for w in layout.windows() if w.label==side)
         for i,spec in enumerate(seq,1):
             frame=spec.label+'Frame' if doors else f'{side}_FRAME_{i:02d}'
             pane=spec.label+'Panel' if doors else f'{side}_GLASS_{i:02d}'
@@ -104,6 +110,9 @@ def run():
     check(session.Parts.Work is None, 'Batch only')
     p,st=session.Parts.OpenBaseDisplay(str(main));check(st.NumberUnloadedParts==0,'Missing part');st.Dispose()
     bodies,boxes,files,scene=read(p)
+    if glazed:
+        import cockpit
+        glazing=cockpit.inspect(bodies,boxes)
     hosts={n:bodies[n] for n in verify.baseline['parts']}
     contacts=verify.check_pairs(p,hosts)
     print('Baseline contacts',len(contacts),flush=True)
@@ -120,9 +129,10 @@ def run():
     total=math.comb(len(bodies),2)
     check(66+len(clearances)+skipped==total,total)
     print('Pairs',total,'culled',skipped,'exact new',len(clearances),'minimum',min(clearances.values()),flush=True)
-    data=dict(files=sorted(files),scene=scene,solid_count=len(bodies),bounds=boxes,base_contacts=contacts,
-              seats=rows,clearance_mm=clearances,box_disjoint=skipped,total_pairs=total)
-    if port_fit:
+    data=dict(files=sorted(files),scene=scene,solid_count=len(bodies),bounds=boxes,base_contacts=contacts,seats=rows,clearance_mm=clearances,box_disjoint=skipped,total_pairs=total)
+    if glazed:data['cockpit']=glazing
+    data['door_mode']=door_mode
+    if door_mode=='port-fit':
         data['port_rise_mm']=layout.PORT_FIT_HEIGHT
         data['wing_clearance_mm']={}
         for name in ('PortMiddlePanel','PortMiddleFrame'):
@@ -130,11 +140,31 @@ def run():
             check(gap>.1,(name,gap))
             data['wing_clearance_mm'][name]=gap
         for name in layout.PORT_FIT_LABELS:
-            spec=next(d for d in layout.doors(True) if d.label==name)
+            spec=next(d for d in layout.doors(door_mode) if d.label==name)
             for y in (1420,1500,1550):
                 check(len(ray(bodies['Fuselage'],-1,spec.z,y))==2,('Missing restored skin',name,y))
                 check(not ray(bodies[name+'Frame'],-1,spec.z,y) and not ray(bodies[name+'Panel'],-1,spec.z,y),name)
         print('Port fit, wing clearance',data['wing_clearance_mm'],flush=True)
+    elif door_mode=='copy-right':
+        data['mirrored_door_profile_checks']={}
+        for key in ('Front','Middle','Exit'):
+            for role in ('Frame','Panel'):
+                port=boxes['Port'+key+role];stbd=boxes['Stbd'+key+role]
+                delta=max(abs(port[0][0]+stbd[1][0]),abs(port[1][0]+stbd[0][0]),
+                          *(abs(port[i][j]-stbd[i][j]) for i in (0,1) for j in (1,2)))
+                check(delta<.05,('Copied door does not mirror',key,role,delta))
+                data['mirrored_door_profile_checks']['Port'+key+role]=delta
+        data['wing_clearance_mm']={}
+        for name in ('PortMiddlePanel','PortMiddleFrame'):
+            gap=session.Measurement.GetMinimumDistance(bodies[name],bodies['Left'])[0]
+            check(gap>.1,(name,gap))
+            data['wing_clearance_mm'][name]=gap
+        for name in ('PortFront','PortMiddle'):
+            spec=next(d for d in layout.doors(door_mode) if d.label==name)
+            y=spec.y+(spec.height+48)/2+1
+            check(len(ray(bodies['Fuselage'],-1,spec.z,y))==2,('Missing restored skin',name,y))
+            check(not ray(bodies[name+'Frame'],-1,spec.z,y) and not ray(bodies[name+'Panel'],-1,spec.z,y),name)
+        print('Copied right-side profiles; wing clearance',data['wing_clearance_mm'],flush=True)
     (out/'audit.json').write_text(json.dumps(data,indent=2))
     if 'mesh' in sys.argv:
         (out/'mesh').mkdir(exist_ok=True)
