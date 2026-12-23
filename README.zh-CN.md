@@ -2,6 +2,8 @@
 
 [English](README.md) · [参数与验证方法](docs/validation.md)
 
+[终版数据摘要与验收](docs/data-summary.md) · [完整来源索引](docs/sources.md)
+
 **最终交付构型：[Concorde Cockpit 驾驶舱版](experiments/cabin/README.md)**，包含镜像舱门、升起的透明罩和驾驶舱侧窗。用 `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` 在新目录复现。打开 `assembly/Concorde_Cockpit.prt`，全部 55 个 PRT 需放在一起。下文 V4.3 为基础外形。
 
 ## 这个仓库做什么？

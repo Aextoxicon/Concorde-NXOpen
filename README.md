@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md) · [Validation and data](docs/validation.md)
 
+[Final model data and audit](docs/data-summary.md) · [Full source register](docs/sources.md)
+
 **Final cabin configuration:** [Concorde Cockpit](experiments/cabin/README.md) with mirrored doors, raised visor and cockpit side windows. Run `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` in a fresh output location. Open `assembly/Concorde_Cockpit.prt` with all 55 PRT files together. The V4.3 exterior below remains the base model.
 
 ## What does this repository do?

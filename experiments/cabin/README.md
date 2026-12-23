@@ -1,5 +1,7 @@
 # Concorde Cockpit · 最终交付版
 
+[终版数据、照片配准与 NX 实测](../../docs/data-summary.md) · [来源索引](../../docs/sources.md)
+
 最终版使用 `-Windscreen`，主装配 `Concorde_Cockpit.prt`，共 55 个 PRT、254 个实体实例。不带开关的镜像门版仅作对照。定版不代表已取得厂家尺寸。
 
 默认打开 `assembly/Concorde_MirroredDoors.prt`（34 个 PRT），仅有镜像门和客舱舷窗。可选 `-Windscreen` 打开 `assembly/Concorde_Cockpit.prt`（55 个 PRT，组件前缀 `CG_`）。同一版本的文件应放在一起，不与旧版本混用。两者均独立于 V4.3。
