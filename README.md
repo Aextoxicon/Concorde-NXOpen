@@ -6,11 +6,13 @@
 
 **Final cabin configuration:** [Concorde Cockpit](experiments/cabin/README.md) with mirrored doors, raised visor and cockpit side windows. Run `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` in a fresh output location. Open `assembly/Concorde_Cockpit.prt` with all 55 PRT files together. The V4.3 exterior below remains the base model.
 
+Separate research variants: [V5 planar and 5 mm shallow-curved full-aircraft exterior candidates](experiments/nose5/README.md). They live under `build/v5-integrated-*` and do not replace V4.3; the cockpit Deck is a solid exterior mock-up, not a pressure shell.
+
 ## What does this repository do?
 
 It turns [numeric cross-sections](parameters/aircraft.json) into a static Concorde exterior assembly using **Siemens NXOpen Python journals**. One NX process builds the parts and assemblies. A second process reopens the files and checks references, dimensions, wing and fin root fit, and solid interference.
 
-**Source only. No prebuilt PRT files are distributed.** V4.3 is the final geometry. The repository contains the generator, regression fixtures, an optional [CAD skill](.agents/skills/nxopen-cad/SKILL.md) and documentation. You generate 12 solid parts, two nacelle subassemblies and one main assembly locally. No seed model, open NX window, AI client or MCP server is required.
+**Source only. No prebuilt PRT files are distributed.** V4.3 is the final geometry. The repository contains the generator, regression fixtures, [project Skills](.agents/skills/README.md) and documentation. You generate 12 solid parts, two nacelle subassemblies and one main assembly locally. No seed model, open NX window, AI client, browser or MCP server is required.
 
 ## Prerequisites
 

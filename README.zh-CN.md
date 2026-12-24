@@ -6,11 +6,13 @@
 
 **最终交付构型：[Concorde Cockpit 驾驶舱版](experiments/cabin/README.md)**，包含镜像舱门、升起的透明罩和驾驶舱侧窗。用 `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` 在新目录复现。打开 `assembly/Concorde_Cockpit.prt`，全部 55 个 PRT 需放在一起。下文 V4.3 为基础外形。
 
+独立研究构型：[V5 主风挡平面 / 5 mm 浅曲整机外观候选](experiments/nose5/README.md)。它们保留在 `build/v5-integrated-*`，不替换 V4.3；驾驶舱 Deck 是实心外观试件，不是压力壳体。
+
 ## 这个仓库做什么？
 
 用 **Siemens NXOpen Python Journal** 把[截面参数](parameters/aircraft.json)变成可在 NX 中打开的协和式客机静态外形装配。第一个 NX 进程构建零件和装配；第二个进程从磁盘重开，检查零件引用、几何尺寸、翼根贴合和整机干涉。
 
-**这是源码仓库，不提供成品 PRT 下载。** V4.3 是最终外形。仓库包含生成脚本、测试基准、[建模 Skill](.agents/skills/nxopen-cad/SKILL.md) 和文档。使用者可在本机生成 12 个实体零件、2 个短舱子装配和 1 个主装配。无需旧模型、交互式 NX 窗口、AI 客户端或 MCP 服务。
+**这是源码仓库，不提供成品 PRT 下载。** V4.3 是最终外形。仓库包含生成脚本、测试基准、[项目 Skills](.agents/skills/README.md) 和文档。使用者可在本机生成 12 个实体零件、2 个短舱子装配和 1 个主装配。无需旧模型、交互式 NX 窗口、AI 客户端、浏览器或 MCP 服务。
 
 ## 运行前提
 

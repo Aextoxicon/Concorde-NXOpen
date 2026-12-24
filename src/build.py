@@ -28,9 +28,9 @@ def new(name):
 
 def save(part, solid=True):
     if solid:
-        body, = part.Bodies
-        if not body.IsSolidBody:
-            raise ValueError(part.FullPath)
+        bodies = [body for body in part.Bodies if body.IsSolidBody]
+        if len(bodies) != 1:
+            raise ValueError((part.FullPath, len(bodies)))
     part.ModelingViews.WorkView.Fit()
     part.Save(nx.BasePart.SaveComponents.FalseValue, nx.BasePart.CloseAfterSave.FalseValue).Dispose()
     print('Saved', Path(part.FullPath).name, flush=True)
@@ -79,7 +79,10 @@ def cut(part, body, tool, label):
     features, _, _ = part.Features.CreateSubtractFeature(body, False, [tool], False, False)
     feature, = features
     feature.SetName(label)
-    result, = part.Bodies
+    solids = [candidate for candidate in part.Bodies if candidate.IsSolidBody]
+    if len(solids) != 1:
+        raise ValueError((label, len(solids)))
+    result = solids[0]
     if not result.IsSolidBody:
         raise ValueError(label)
     return result

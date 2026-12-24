@@ -42,6 +42,8 @@
 - [G-BOAE，212](https://www.heritageconcorde.com/g-boae-212)（IMG-01）：抬鼻侧视。所用 600×334 图中，按探针端约 32 px、前门约 492 px、外罩约 224–295 px，外罩约占鼻端至前门的 42%–57%。换用白色鼻端约 50 px，比例会改变。照片估读与最终坐标分列。
 - [G-BOAC，204](https://www.heritageconcorde.com/g-boac-204)（IMG-02）：斜前视检查分格和侧窗分界。PS-02 侧视按整机尺寸线估读，外罩约在鼻端后 4.4–6.6 m；改按模型前门对齐约为 5.4–8.0 m。两种基准不一致，未求平均。
 - [G-BOAD，210](https://www.heritageconcorde.com/g-boad-210) 与 [F-BTSD，213](https://www.heritageconcorde.com/f-btsd-213)（IMG-03、04）仅用于辨认下垂机鼻、裸露主风挡与外罩的区别。[PS-41](https://www.heritageconcorde.com/concorde-fuselage-windows)描述的两片主风挡位于外罩后方。不同姿态的轮廓不得叠加成同一表面。
+- Aviation Paris 拆件铭牌与 [Bonhams Lot 413](https://cars.bonhams.com/auction/11090/lot/413/a-concorde-cockpit-window-panel/) P/N 同为 66.915.018.00；目录给 124 cm wide。测量方向/端点、含框范围和序号对应未确认，故只作为条件性总成尺度。若把它直接当每片横向下弦，双片共 2,480 mm，与当前 Z=7,800 截面宽 2,380 mm 及 F-BTSD 粗读比例不一致；本项目暂不采用作定标值。
+- [Triplex Wright 论文](https://archive.org/details/DTIC_ADA032141)印刷 pp.44–45 将主风挡和 visor 分组，并明确 “two curved, four flat” 是 visor 六片；Fig.16–17 为层合/边缘截面，不给主风挡全局半径。不能用罩片曲率填主片未知值。
 
 | 模型参数（非原厂尺寸） | 当前值 | 定义位置 |
 |---|---|---|
@@ -63,3 +65,11 @@
 按[终版命令](../experiments/cabin/README.md)在新目录复现，查看输出根目录 `audit.json` 和 `assembly`，而不是基础构建的 `verification.json`。检查逻辑见 [inspect_cabin.py](../experiments/cabin/inspect_cabin.py)、[cockpit.py](../experiments/cabin/cockpit.py) 和 [verify.py](../src/verify.py)。仓库不依赖本地研究 CSV、第三方扫描或旧 PRT。NX 回读只验证模型，不能把估读升级为厂家尺寸。
 
 **研究台账规模**：66 条 PS 记录、97 条参数映射、133 条证据矩阵记录、73 条门窗专题记录、7 条隔离图像估读、18 条冲突记录。专题与映射有重叠，不相加。1972、1973 标准版与 1977 法航规格仍只有目录线索；量产框站、地板水线、逐机窗位及门安装图仍缺证。
+
+## 5. V5 主风挡整机外观候选（独立研究构型）
+
+V4.3 的 55 个 PRT 和验收没有改动。另生成两套完整外观 V5 研究装配：平面主片 [Concorde_V5_Planar.prt](../build/v5-integrated-planar/assembly/Concorde_V5_Planar.prt)，浅曲主片 [Concorde_V5_Curved5.prt](../build/v5-integrated-curved/assembly/Concorde_V5_Curved5.prt)。第二 NX 会话均回读 9 个顶层组件、255 个实体实例、248 个实体、49 种引用 PRT，未加载件为 0；细项见各自目录的 `v5-audit-seats.json` 和 `v5-audit-nested.json`。同机位图：[v5-main-variants-final.png](../build/v5-main-variants-final.png)。
+
+主片横向弦宽 850 mm 及五边折点位置均是 CAD_PROPOSAL。850 mm 来自 F-BTSD 正视图宽比 138/180、中央柱约 9 px 和 V4.3 Z=7800 局部外宽 2380 mm 的条件试算；拍摄透视及站位未标定。Bonhams 124 cm 端点方向未知，未当成净透光宽。曲面候选局部拱高约 4.874 mm；平面候选五点边界的最佳拟合平面最大残差约 20.67 mm。主片实体厚 10 mm、侧片 8 mm 是图形简化值，不是 Triplex 总层合厚度。
+
+V5 的固定驾驶舱 Deck 为**带窗座的实心外观段**，片体是嵌入凹座的实体，不是贯通客舱的透明开口。Deck/Aft 端面相接、Droop/Deck 缝约 4 mm；框与 Deck、玻璃与框的最小间隙约 5 mm。尚未建可信内腔、窗封、紧固和压力舱连续结构，不能作适航或量产结构验收。两套 V5 是可比较的全机外观候选，不是对原机量产曲率的结论。

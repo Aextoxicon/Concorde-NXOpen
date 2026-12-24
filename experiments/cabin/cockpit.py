@@ -37,7 +37,9 @@ def names():
 
 def clip(part,points,label,keep=False):
     from windows import nx,gu,option,update
-    target,=part.Bodies
+    targets=[body for body in part.Bodies if body.IsSolidBody]
+    if len(targets)!=1:raise ValueError((label,'expected one target solid',len(targets)))
+    target=targets[0]
     vertices=[nx.Point3d(float(x),CUT_Y,float(z)) for x,z in points]
     lines=[part.Curves.CreateLine(a,b) for a,b in zip(vertices,vertices[1:]+vertices[:1])]
     builder=part.Features.CreateExtrudeBuilder(None)
@@ -57,8 +59,9 @@ def clip(part,points,label,keep=False):
         builder.Destroy()
     for line in lines:line.Blank()
     update()
-    body,=part.Bodies
-    if not body.IsSolidBody:raise ValueError(label)
+    solids=[body for body in part.Bodies if body.IsSolidBody]
+    if len(solids)!=1:raise ValueError((label,'expected one solid result',len(solids)))
+    body=solids[0]
     return body
 
 

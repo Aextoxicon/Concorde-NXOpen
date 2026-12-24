@@ -113,6 +113,19 @@
 | REF-03 | [archives](https://aerospacebristol.org/archives) | BAC 档案查阅入口 |
 | REF-04 | [asm0341](https://atom.library.miami.edu/asm0341) | Pan Am 馆藏与复制条件 |
 
+## 固定主风挡·新增尺寸线索（2026-12-24）
+
+这些是来源目录/拍卖线索，不并入原 PS 参数台账。不能把对象身份不明或测量范围不明的尺寸用于 CAD 定标。
+
+| ID | 公开入口与查阅层级 | 可确认内容 | 限制与当前用途 |
+|---|---|---|---|
+| LEAD-01 | [Historics 2013 Lot 081](https://www.historics.co.uk/auction/lot/lot-081---concorde-windscree/?lot=12811)；索引摘录，直接访问返回 HTTP 202 | “A complete and flown Concorde windscreen made up of two sections”，称 1970 年代英航改装拆下；“Approx 95x80cm” | 95×80 cm 未说明方向、端点、含框范围、整套/单片关系；无机号或零件号。只作可能的整总成包络弱线索，不用于单片缩放 |
+| LEAD-02 | [Bonhams Cars 2004 Lot 413](https://cars.bonhams.com/auction/11090/lot/413/a-concorde-cockpit-window-panel/)；页面嵌入元数据/公开索引摘录可读，原图未取得 | Triplex P/N 66.915.018.00、日期 11.2.71、序号 307 D.28.6252.000 1ss C；称 cockpit window panel，标 124 cm wide。P/N 与 Aviation Paris 拆件铭牌照片相符；该页文章称拆件为遮罩下、副驾驶前的右主风挡 | 增强对象类别相符性，仍未证明同一序号或构型。124 cm 的端点/方向、含框与否未定义，只可作条件性总成跨度线索；不得等同净透光宽 |
+| LEAD-03 | [SMG 主驾驶风挡板检索](https://collection.sciencemuseumgroup.org.uk/search/objects/object_type/windscreen-panel) 与[冰雹破坏试件](https://collection.sciencemuseumgroup.org.uk/objects/co202555/concorde-windscreen-used-in-destructive-testing-by-hailstones-windscreen)；目录索引 | 检索条目列出左主驾驶片 P/N 915-010、S/N 53584（1969）；另有 900×890×90 mm 冰雹破坏试件 | 未取得 915-010 的扫描或尺寸；破坏试件未证明就是该量产安装片，900×890×90 mm 不得移作其包络或玻璃厚度 |
+| LEAD-04 | [R. W. Wright, Triplex, “High Strength Glass in Service—A Status Report”](https://archive.org/details/DTIC_ADA032141)：[印刷 p.44](https://archive.org/download/DTIC_ADA032141/page/n48.jpg)、[p.45](https://archive.org/download/DTIC_ADA032141/page/n49.jpg)、[Fig.16 p.62](https://archive.org/download/DTIC_ADA032141/page/n66.jpg)、[Fig.17 p.63](https://archive.org/download/DTIC_ADA032141/page/n67.jpg) | Triplex 把透明件分为 A 前风挡、B 侧窗/D.V.、C 遮罩；文字将“two curved, four flat”明确限定为六片 visor；主风挡段讨论 TEN-TWENTY/HYVIZ 加热、鸟撞及投产层合方案 | 1975 会议论文（馆藏记录 1976），不是认证图纸。图 16 是边缘截面、图 17 是设计截面/重量，不给主片全局面形或曲率半径；不能据 visor 曲面断言主片曲面，也不能据分类断言量产主片绝对平面 |
+
+这些线索使 124 cm 成为一个有匹配 P/N 支持的**条件性单件外廓尺度**候选，但尚无明确端点/方向，不能直接校准照片。当前仍没有可直接映射到已识别玻璃边界的量产宽高/厚度，也没有确定表面曲率半径。详见[比例尺与曲面研究](../experiments/windscreen-research/README.md)。
+
 ## 早期 S 编号交叉索引
 
 重复来源沿用 PS 号。旧版网格、临摹图与教学示例不作为实机尺寸。EV-021 对应 S07；EV-024 是合成测试，不对应外部资料。
