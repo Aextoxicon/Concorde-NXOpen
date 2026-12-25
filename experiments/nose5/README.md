@@ -2,7 +2,7 @@
 
 与[已定版整机](../cabin/README.md)分开。仅保留到 Z=10600 mm 的外形，后端为截断面。展示机鼻下垂 5°、外罩收起后露出的主风挡；省略收纳件和运动机构。机鼻与驾驶舱是实心外形试件，玻璃嵌入凹座，不是通向真实座舱的透明开口。
 
-本实验严格使用 NX 绝对坐标系：X 横向（左负右正）、Y 竖直向上、Z 由机头指向机尾，单位为 mm；不采用 Z-up 飞机坐标转换。
+历史 V5 源 PRT 使用 X 横向（左负右正）、Y 竖直向上、Z 由机头指向机尾。新的 NXWCS 根装配把旧 Z→NX X、旧 X→NX Y、旧 Y→NX Z；新加件应直接按 NX 原生 X 前后、Y 左右、Z 向上建模。
 
 | 参照 | 读图与取舍 |
 |---|---|
@@ -35,13 +35,14 @@ python scripts/v5_windscreen/view.py (Split-Path $d)
 
 ## V5.2 整机外观集成
 
-当前保留的整机根装配是平面主风挡版：
+当前保留的 NXWCS 整机根装配是平面主风挡版：
 
-- 平面主片：[Concorde_V5_Planar.prt](../../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar.prt)
-- 平面版审计：[v5-audit-color2.json](../../build/v5-color2-integrated-planar/assembly/v5-audit-color2.json)
+- 平面主片：[Concorde_V5_Planar_NXWCS.prt](../../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar_NXWCS.prt)
+- NXWCS 轴向审计：[Concorde_V5_Planar_NXWCS-audit.json](../../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar_NXWCS-audit.json)
+- V5 窗口/机鼻审计：[v5-audit-color2.json](../../build/v5-color2-integrated-planar/assembly/v5-audit-color2.json)
 - 平面版对照图：[v5-main-variants-color129-final.png](../../build/v5-main-variants-color129-final.png)
 
-5 mm 浅曲版 [Concorde_V5_Curved5.prt](../../build/v5-color2-integrated-curved/assembly/Concorde_V5_Curved5.prt) 仅作为面形对照研究保留，不作为当前 V5 主交付版本。
+旧坐标源码根 [Concorde_V5_Planar.prt](../../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar.prt) 保留且未改；NXWCS 根是一个单位零平移的顶层组件包装，映射旧 Z→NX X、旧 X→NX Y、旧 Y→NX Z。5 mm 浅曲版 [Concorde_V5_Curved5.prt](../../build/v5-color2-integrated-curved/assembly/Concorde_V5_Curved5.prt) 仍仅作面形对照。
 
 整机从源码重建的 `CM_` 机体、舷窗、舱门、机翼、尾翼和短舱中取叶件；将前段到 Z=10600 替换为 V5 机鼻段，再用 NXOpen 装配到同一坐标系。每版 9 个顶层组件、255 个实体实例、248 个实体体、49 种被引用 PRT；独立 NX 会话回读为 0 个未加载件。[planar audit](../../build/v5-integrated-planar/assembly/v5-audit-nested.json) / [curved audit](../../build/v5-integrated-curved/assembly/v5-audit-nested.json) 记录组件闭包、主窗射线、间隙和新 V5 件干涉状态。
 
@@ -53,6 +54,6 @@ python scripts/v5_windscreen/view.py (Split-Path $d)
 
 ## Olympus 593 内部 cutaway 展示件
 
-在平面 V5 全机外观版上另建了[单侧外侧发动机 cutaway 根装配](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway.prt)和[发动机展示图](../../build/v5-engine-cutaway-v5/engine-cutaway-view.png)。左外侧短舱开了一个展示窗，其余三台发动机保持封闭。新引擎件含 37 个独立实体；`engine-cutaway-audit.json` 回读其与罩壳无体积干涉，最小间隙约 45 mm。
+在平面 V5 全机外观版上另建了 [NXWCS cutaway 根装配](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)和[发动机展示图](../../build/v5-engine-cutaway-v5/engine-cutaway-view.png)。旧坐标源码 cutaway 根为 [Concorde_V5_Planar_EngineCutaway.prt](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway.prt)。左外侧短舱开了一个展示窗，其余三台发动机保持封闭。新引擎件含 37 个独立实体；[NXWCS 审计](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS-audit.json)回读其与罩壳无体积干涉，最小间隙约 45 mm。
 
 [engine_visual.json](../../parameters/engine_visual.json) 中的压气机转/静子、8 个燃烧筒、两级涡轮和加力段全部是**内部外观 CAD_PROPOSAL**，不代表 Olympus 593 的真实级数、流道或尺寸。展示件是可视剖切，不是原厂 engine cutaway 图的复原，也不替代热端、叶片或燃烧器结构分析；平面 V5 主整机根装配未被改动。

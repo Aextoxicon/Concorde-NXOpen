@@ -2,7 +2,7 @@
 
 This page covers the **12-part base exterior**. For the 254-instance cockpit assembly, see [终版数据与验收 / Final model audit](data-summary.md) and [来源索引 / Sources](sources.md).
 
-`CAD_PROPOSAL` · millimetres, degrees. X lateral (left negative), Y up, Z nose to tail. The historical study used the BEA Concorde accident report, Appendix 1 three-view drawing, as a silhouette reference. Model sections are estimates, not factory ordinates. The drawing is not redistributed. The comparison preview was made from NX meshes; the older silhouette is shown for context only.
+`CAD_PROPOSAL` · millimetres, degrees. This validation record describes the historical source frame: X lateral (left negative), Y up, Z nose to tail. New NXWCS wrapper roots map it to NX-native X nose-to-tail, Y lateral, Z up. The historical study used the BEA Concorde accident report, Appendix 1 three-view drawing, as a silhouette reference. Model sections are estimates, not factory ordinates. The drawing is not redistributed. The comparison preview was made from NX meshes; the older silhouette is shown for context only.
 
 ## Inputs / 输入
 

@@ -2,7 +2,22 @@
 
 This folder is the source location for the V5 fixed-windscreen research, NX candidate builder, full-aircraft integration, audits and comparison renderer. Narrative and evidence remain in [the nose study](../../experiments/nose5/README.md) and [the research log](../../experiments/windscreen-research/README.md). Generated PRTs, STL meshes, screenshots and logs belong under an ignored `build/` directory.
 
-All scripts use the NX absolute WCS: X is lateral (port negative, starboard positive), Y is vertical up, Z runs from nose to tail, and units are millimetres. The project is not Z-up.
+The historical V4/V5 source generators use X lateral, Y up, Z from nose to tail. New NX-native geometry uses X nose-to-tail, Y lateral (port negative, starboard positive), Z up. `reorient_to_nx_wcs.py` wraps unchanged legacy roots with the mapping old Z→new X, old X→new Y, old Y→new Z.
+
+## NX-native root wrappers
+
+`reorient_to_nx_wcs.py` takes a source root PRT and a new output root PRT. It adds the source assembly as one occurrence with a proper unit rotation; it does not rewrite any child part. `audit_nx_wcs.py` reopens that wrapper in a separate NX process and checks the rotation matrix, resolved PRT directory and world-space length/span/height.
+
+```powershell
+$source = Join-Path $PWD 'build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar.prt'
+$dest = Join-Path (Split-Path $source) 'Concorde_V5_Planar_NXWCS-new.prt'
+if (Test-Path $dest) { throw 'Choose a fresh root name' }
+& $nx -nx (Resolve-Path scripts/v5_windscreen/reorient_to_nx_wcs.py).Path -args $source $dest
+& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_nx_wcs.py).Path `
+    -args $dest (Join-Path (Split-Path $dest) 'Concorde_V5_Planar_NXWCS-new-audit.json')
+```
+
+The selected axis mapping is NX X = nose-to-tail, NX Y = lateral, NX Z = up. The legacy root PRT remains unchanged; open the new `*_NXWCS.prt` wrapper when working in NX-native axes.
 
 Run commands from the Concorde repository root with NX 2606 and `UGII_BASE_DIR` set. Never reuse an existing output directory.
 

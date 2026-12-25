@@ -8,8 +8,9 @@
 
 ## Coordinate convention
 
-- Use the NX absolute coordinate system for all new Concorde modeling: X is lateral (port negative, starboard positive), Y is vertical up, and Z runs from nose to tail. Units are millimetres.
-- Do not convert this project to a Z-up aircraft convention. Keep part geometry, assembly placement, measurements, ray checks and rendered views in the same NX WCS.
+- Use NX absolute WCS for new Concorde geometry: X runs from nose to tail (nose at smaller X), Y is lateral (port negative, starboard positive), and Z is up. Units are millimetres.
+- Existing V4/V5 source PRTs use the historical project frame X lateral, Y up, Z nose-to-tail. Preserve those source parts and reorient them with a root assembly mapping old Z→NX X, old X→NX Y, old Y→NX Z. Do not relabel the legacy frame as NX-native.
+- Keep part geometry, assembly placement, measurements, ray checks and rendered views in the same stated WCS. New components added to a reoriented root must be modelled directly in NX WCS or transformed explicitly.
 
 ## Project Skills
 

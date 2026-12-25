@@ -2,7 +2,7 @@
   "name": "Olympus 593 visual cutaway",
   "evidence": "CAD_PROPOSAL",
   "note": "Simplified visible module arrangement for illustration only; stage counts, radii, casing clearances and colors are not production dimensions.",
-  "coordinate_system": "NX absolute WCS",
+  "coordinate_system": "legacy Concorde source frame: X lateral, Y up, Z longitudinal; root wrapper maps to NX WCS",
   "units": "mm",
   "mount": {
     "sign": -1,

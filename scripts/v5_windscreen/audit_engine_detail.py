@@ -30,7 +30,7 @@ for body in solids:
           (low,high))
     check(low[2]>=base_z-.02 and high[2]<=base_z+5800.02,(low,high))
     boxes.append(dict(name=body.Name,color=body.Color,low=list(low),high=high))
-data=dict(part=source.name,solids=len(solids),coordinate_system='NX absolute WCS in standalone engine module',
-          axis='Z longitudinal; Y up',units='mm',evidence='CAD_PROPOSAL',bounds=boxes)
+data=dict(part=source.name,solids=len(solids),coordinate_system=spec['coordinate_system'],
+          axis='legacy Z longitudinal; Y up',units='mm',evidence='CAD_PROPOSAL',bounds=boxes)
 report.write_text(json.dumps(data,indent=2),encoding='utf8')
 print('PASS engine core',len(solids),'solids',flush=True)

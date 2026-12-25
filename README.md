@@ -4,7 +4,7 @@
 
 [Final model data and audit](docs/data-summary.md) · [Full source register](docs/sources.md)
 
-**Final cabin configuration:** [Concorde Cockpit](experiments/cabin/README.md) with mirrored doors, raised visor and cockpit side windows. Run `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` in a fresh output location. Open `assembly/Concorde_Cockpit.prt` with all 55 PRT files together. The V4.3 exterior below remains the base model.
+**Final cabin configuration:** [Concorde Cockpit](experiments/cabin/README.md) with mirrored doors, raised visor and cockpit side windows. Run `./experiments/cabin/run.ps1 -Windscreen -Mesh -OutputDir ./build/cockpit-final` in a fresh output location. `assembly/Concorde_Cockpit.prt` keeps the historical source frame; for NX-native Z-up, open [Concorde_Cockpit_NXWCS.prt](build/cabin-nxwcs-source/assembly/Concorde_Cockpit_NXWCS.prt). All 55 source PRTs remain unchanged. The V4.3 exterior below remains the base model.
 
 Separate research variants: [V5 planar and 5 mm shallow-curved full-aircraft exterior candidates](experiments/nose5/README.md). They live under `build/v5-integrated-*` and do not replace V4.3; the cockpit Deck is a solid exterior mock-up, not a pressure shell.
 

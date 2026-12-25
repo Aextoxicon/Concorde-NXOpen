@@ -2,7 +2,7 @@
 
 [完整来源索引 / Sources](sources.md) · [门窗考证](cabin-openings.zh-CN.md) · [Door evidence](cabin-openings.md) · [构建方法](../experiments/cabin/README.md) · [V4.3 验收](validation.md)
 
-**2026-12-23，机鼻抬起、透明罩升起的静态外形。** 最终交付的是 `-Windscreen` 构型，不是某一架飞机的工厂数字样机。下表严格区分文献记载、图像估读、建模选择与 NX 回读。除另注外，单位 mm，宽×高；X 横向（左负右正），Y 向上，Z 从模型鼻端向后。X、XA、XEH 等原机标记不能直接代入模型 Z。
+**2026-12-23，机鼻抬起、透明罩升起的静态外形。** 最终交付的是 `-Windscreen` 构型，不是某一架飞机的工厂数字样机。下表严格区分文献记载、图像估读、建模选择与 NX 回读。历史 V4.3/V5 源 PRT 使用 X 横向（左负右正）、Y 向上、Z 从模型鼻端向后；NXWCS wrapper 则映射为 X 沿机身前后、Y 横向、Z 向上。除另注外单位为 mm，宽×高；X、XA、XEH 等原机标记不能直接代入任一模型轴。
 
 **English brief.** This is a static, nose-up exterior study, not an as-built replica. The delivery contains 55 NX files and 254 solid occurrences. The six raised visor panes and four cockpit side windows are distinct from the two inner windshields, which are not modelled. The six cabin doors use mirrored service-door profiles by design. Measurements below describe this build, not airworthiness or manufacturing tolerances.
 
@@ -68,10 +68,10 @@
 
 ## 5. V5 主风挡整机外观候选（独立研究构型）
 
-V4.3 的 55 个 PRT 和验收没有改动。另生成两套完整外观 V5 研究装配：平面主片 [Concorde_V5_Planar.prt](../build/v5-integrated-planar/assembly/Concorde_V5_Planar.prt)，浅曲主片 [Concorde_V5_Curved5.prt](../build/v5-integrated-curved/assembly/Concorde_V5_Curved5.prt)。第二 NX 会话均回读 9 个顶层组件、255 个实体实例、248 个实体、49 种引用 PRT，未加载件为 0；细项见各自目录的 `v5-audit-seats.json` 和 `v5-audit-nested.json`。同机位图：[v5-main-variants-final.png](../build/v5-main-variants-final.png)。
+V4.3 的 55 个 PRT 和验收没有改动。新增的 NXWCS 包装根为 [Concorde_Cockpit_NXWCS.prt](../build/cabin-nxwcs-source/assembly/Concorde_Cockpit_NXWCS.prt)、[Concorde_V5_Planar_NXWCS.prt](../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar_NXWCS.prt) 和 [Concorde_V5_Planar_EngineCutaway_NXWCS.prt](../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)。它们不改子零件，通过顶层单位旋转把旧坐标映射为 NX WCS：旧 Z→NX X（机头到机尾）、旧 X→NX Y（横向）、旧 Y→NX Z（向上）。
 
-主片横向弦宽 850 mm 及五边折点位置均是 CAD_PROPOSAL。850 mm 来自 F-BTSD 正视图宽比 138/180、中央柱约 9 px 和 V4.3 Z=7800 局部外宽 2380 mm 的条件试算；拍摄透视及站位未标定。Bonhams 124 cm 端点方向未知，未当成净透光宽。曲面候选局部拱高约 4.874 mm；平面候选五点边界的最佳拟合平面最大残差约 20.67 mm。主片实体厚 10 mm、侧片 8 mm 是图形简化值，不是 Triplex 总层合厚度。
+主片横向弦宽 850 mm 及五边折点位置均是 CAD_PROPOSAL。850 mm 来自 F-BTSD 正视图宽比 138/180、中央柱约 9 px 和 V4.3 Z=7800 局部外宽 2380 mm 的条件试算；拍摄透视及站位未标定。Bonhams 124 cm 端点方向未知，未当成净透光宽。5 mm 浅曲候选只作面形对照；平面候选五点边界的最佳拟合平面最大残差约 20.67 mm。主片实体厚 10 mm、侧片 8 mm 是图形简化值，不是 Triplex 总层合厚度。
 
 当前保留的 V5 是平面主风挡版。固定驾驶舱 Deck 为**带窗座的实心外观段**，片体是嵌入凹座的实体，不是贯通客舱的透明开口。Deck/Aft 端面相接、Droop/Deck 缝约 4 mm；框与 Deck、玻璃与框的最小间隙约 5 mm。尚未建可信内腔、窗封、紧固和压力舱连续结构，不能作适航或量产结构验收。5 mm 浅曲版只作为面形对照保留，不作为当前 V5 主交付版本。
 
-另有单独的 [V5 平面整机发动机 cutaway 展示件](../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway.prt)：只打开左外侧一台发动机的短舱外罩，内核由 37 个简化实体表示；独立 NX 回读与罩壳无干涉、最小间隙约 45 mm。级数、叶轮外形与尺寸均为 `CAD_PROPOSAL`，不代表实机 Olympus 593 剖面；这只是展示变体，不替代保留的平面主整机。
+另有单独的 [V5 平面整机发动机 cutaway NXWCS 展示件](../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)：只打开左外侧一台发动机的短舱外罩，内核由 37 个简化实体表示；独立 NX 回读与罩壳无干涉、最小间隙约 45 mm。级数、叶轮外形与尺寸均为 `CAD_PROPOSAL`，不代表实机 Olympus 593 剖面；这只是展示变体，不替代保留的平面主整机。
