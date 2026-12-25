@@ -2,6 +2,8 @@
 
 与[已定版整机](../cabin/README.md)分开。仅保留到 Z=10600 mm 的外形，后端为截断面。展示机鼻下垂 5°、外罩收起后露出的主风挡；省略收纳件和运动机构。机鼻与驾驶舱是实心外形试件，玻璃嵌入凹座，不是通向真实座舱的透明开口。
 
+本实验严格使用 NX 绝对坐标系：X 横向（左负右正）、Y 竖直向上、Z 由机头指向机尾，单位为 mm；不采用 Z-up 飞机坐标转换。
+
 | 参照 | 读图与取舍 |
 |---|---|
 | [F-BTSD 正面](https://www.heritageconcorde.com/f-btsd-213) | 两片下宽上窄，外角下倾。图上两片总上宽/下宽约 0.72，模型外框约 0.71。中央窄柱独立建件。 |
@@ -48,3 +50,9 @@ python scripts/v5_windscreen/view.py (Split-Path $d)
 曲面版的局部 NX 回读为 4.874 mm 中点拱高；平面片对五个 Deck 边界点的最佳拟合平面最大残差 20.67 mm。主片 10 mm、侧片 8 mm 仍是视觉候选。装配版的驾驶舱 Deck 是**带窗座的实心外观试件**，玻璃不是通向真实客舱的贯通开口，Deck / Aft 接口是接触面；并非空腔压力壳、量产结构或适航模型。当前这两版只验证静态外形和组件引用。
 
 独立 NX 审计示例读数：Deck–Aft 接口 0 mm 面接触，Droop–Deck 缝 4 mm；Deck–框最小间隙 5 mm，框–玻璃约 5 mm。pane 10 mm Y 厚度是模型值。主片的产线装配密封、框粘接和贯通客舱几何仍需正式截面资料。
+
+## Olympus 593 内部 cutaway 展示件
+
+在平面 V5 全机外观版上另建了[单侧外侧发动机 cutaway 根装配](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway.prt)和[发动机展示图](../../build/v5-engine-cutaway-v5/engine-cutaway-view.png)。左外侧短舱开了一个展示窗，其余三台发动机保持封闭。新引擎件含 37 个独立实体；`engine-cutaway-audit.json` 回读其与罩壳无体积干涉，最小间隙约 45 mm。
+
+[engine_visual.json](../../parameters/engine_visual.json) 中的压气机转/静子、8 个燃烧筒、两级涡轮和加力段全部是**内部外观 CAD_PROPOSAL**，不代表 Olympus 593 的真实级数、流道或尺寸。展示件是可视剖切，不是原厂 engine cutaway 图的复原，也不替代热端、叶片或燃烧器结构分析；平面 V5 主整机根装配未被改动。

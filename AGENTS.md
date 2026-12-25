@@ -6,6 +6,11 @@
 - Run the offline tests after code changes. For geometry changes, also build in a fresh directory and reopen in a second NX process. Do not weaken assertions or update the acceptance baseline merely to obtain a pass.
 - Never add personal paths, credentials, Siemens libraries, licensed reference images, model binaries or build logs to source control. Leave commits, tags and pushes to the maintainer.
 
+## Coordinate convention
+
+- Use the NX absolute coordinate system for all new Concorde modeling: X is lateral (port negative, starboard positive), Y is vertical up, and Z runs from nose to tail. Units are millimetres.
+- Do not convert this project to a Z-up aircraft convention. Keep part geometry, assembly placement, measurements, ray checks and rendered views in the same NX WCS.
+
 ## Project Skills
 
 - Load the smallest relevant Skill from `.agents/skills/README.md` for source research, browser/image research, image metrology or NXOpen work.

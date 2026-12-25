@@ -20,7 +20,9 @@ def render(w,h,center,span,sign,tilt=0,full=False,yaw=0):
     px=w/span
     sn,cs=np.sin(tilt),np.cos(tilt)
     sy,cy=np.sin(yaw),np.cos(yaw)
-    for i,(key,(name,dz)) in enumerate(audit['scene'].items(),1):
+    for i,(key,item) in enumerate(audit['scene'].items(),1):
+        name,dz=item[:2]
+        nx_color=item[2] if len(item)>2 else None
         if not full and name not in ('Fuselage','Fin') and not name.endswith(('Glass','Panel','Frame')):continue
         lo,hi=audit['bounds'][key]
         if yaw:
@@ -32,10 +34,13 @@ def render(w,h,center,span,sign,tilt=0,full=False,yaw=0):
         depth_axis=qx*cy-qz*sy
         q=np.stack([(qz*cy+qx*sy)*px+w/2,(center[1]-m[:,:,1]*cs+sn*depth_axis)*px+h/2,depth_axis*cs+sn*m[:,:,1]],axis=2)
         color=[164,193,213]
-        if name.endswith('Frame'):color=[51,78,90]
+        if nx_color==129:color=[201,218,228]
+        elif nx_color==216:color=[51,78,90]
+        elif nx_color==211:color=[22,107,139]
+        elif name.endswith('Frame'):color=[51,78,90]
         elif name.endswith('Glass'):color=[22,107,139]
         elif name.endswith('Panel'):color=[96,167,172]
-        elif name in ('Fuselage','V5_Deck','V51_Deck','V5_Droop','V51_Droop','V5_AftFuselage'):
+        elif name in ('Fuselage','V5_Deck','V51_Deck','V5_Droop','V51_Droop','V5_AftFuselage','CM_L_Cowling_Cutaway'):
             color=[201,218,228]
         elif name=='Fin':color=[118,152,179]
         elif '_' in name:color=[99,135,152]

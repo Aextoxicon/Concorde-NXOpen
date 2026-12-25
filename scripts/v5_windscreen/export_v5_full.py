@@ -57,21 +57,26 @@ def walk(parent,parent_path='',depth=0,offset_z=0.):
             walk(comp,path,depth+1,z)
             continue
         bodies=[body for body in part.Bodies if body.IsSolidBody]
-        check(len(bodies)==1,(part.FullPath,len(bodies)))
-        body=bodies[0];occ=comp.FindOccurrence(body)
-        check(occ is not None and occ.IsOccurrence,path)
-        name=Path(part.FullPath).stem
-        low,axes,size=uf.ModlGeneral.AskBoundingBoxExact(occ.Tag,0)
-        check(all(abs(axes[i][i]-1.)<1e-6 for i in range(3)),axes)
-        scene[path]=[name,float(z)]
-        bounds[path]=[list(low),[v+d for v,d in zip(low,size)]]
+        check(len(bodies)>=1,(part.FullPath,len(bodies)))
+        stem=Path(part.FullPath).stem
         files.add(Path(part.FullPath).name);instances+=1
-        if name not in exported:
-            export_body(part,body,name);exported.add(name)
+        for index,body in enumerate(bodies,1):
+            occurrence=comp.FindOccurrence(body)
+            check(occurrence is not None and occurrence.IsOccurrence,(path,index))
+            mesh_name=stem if len(bodies)==1 else stem+'_Body%03d'%index
+            scene_path=path if len(bodies)==1 else path+'/Body%03d'%index
+            low,axes,size=uf.ModlGeneral.AskBoundingBoxExact(occurrence.Tag,0)
+            check(all(abs(axes[i][i]-1.)<1e-6 for i in range(3)),axes)
+            scene_item=[mesh_name,float(z)]
+            if stem=='CM_L_EngineCoreCutaway':scene_item.append(int(body.Color))
+            scene[scene_path]=scene_item
+            bounds[scene_path]=[list(low),[v+d for v,d in zip(low,size)]]
+            if mesh_name not in exported:
+                export_body(part,body,mesh_name);exported.add(mesh_name)
 
 
 walk(root.ComponentAssembly.RootComponent)
 data=dict(source=assembly.name,scene=scene,bounds=bounds,cockpit={},
-          instances=instances,unique_parts=len(exported),files=sorted(files))
+          instances=instances,unique_parts=len(files),unique_meshes=len(exported),files=sorted(files))
 report.write_text(json.dumps(data,indent=2),encoding='utf8')
 print('Exported',instances,'occurrences,',len(exported),'unique meshes to',mesh_dir,flush=True)
