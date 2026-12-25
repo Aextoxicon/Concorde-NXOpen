@@ -1,0 +1,110 @@
+{
+  "name": "Olympus 593 Mk 610 visual cutaway",
+  "model": "593-610-14-28",
+  "evidence": "CAD_PROPOSAL",
+  "source_register": "docs/olympus-593-mk610-sources.md",
+  "coordinate_system": "NX WCS, local module: X axial, Y lateral, Z vertical",
+  "units": "mm",
+  "note": "Published topology with estimated station positions and flow-path radii. The 455 mm visual core shell is not the published 1212 mm maximum engine diameter; outer installation envelope remains the aircraft pod proposal.",
+  "source_facts": {
+    "core_flange_to_flange_mm": 4039,
+    "overall_installation_length_mm": 7112,
+    "maximum_engine_diameter_mm": 1212,
+    "lp_compressor_rotor_rows": 7,
+    "hp_compressor_rotor_rows": 7,
+    "lp_compressor_stator_rows": 6,
+    "hp_compressor_stator_rows": null,
+    "combustor_evaporator_nozzles": 16,
+    "evaporator_outlets_per_nozzle": 2,
+    "hp_turbine_rotor_blades": 87,
+    "hp_turbine_stator_segments": 32,
+    "lp_turbine_rotor_blades": 70,
+    "lp_turbine_stator_segments": 24
+  },
+  "mount": {
+    "legacy_position_mm": [-5665, -1860, 39100],
+    "legacy_coordinate_order": ["lateral", "vertical", "axial"],
+    "cutaway_half_width_mm": 700,
+    "cutaway_half_height_mm": 500,
+    "cutaway_axial_start_mm": 39000,
+    "cutaway_axial_end_mm": 45100
+  },
+  "core": {
+    "flange_length_mm": 4039,
+    "display_length_mm": 5900,
+    "case_outer_radius_mm": 455,
+    "case_inner_radius_mm": 425,
+    "case_open_arc_degrees": [230, 490]
+  },
+  "compressor_rotors": [
+    {"section": "LP", "x": 100, "tip_radius": 400, "root_radius": 150, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 260, "tip_radius": 390, "root_radius": 145, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 420, "tip_radius": 380, "root_radius": 140, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 580, "tip_radius": 370, "root_radius": 135, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 740, "tip_radius": 360, "root_radius": 130, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 900, "tip_radius": 350, "root_radius": 125, "teeth": 28, "thickness": 22},
+    {"section": "LP", "x": 1060, "tip_radius": 340, "root_radius": 120, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 1380, "tip_radius": 340, "root_radius": 115, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 1540, "tip_radius": 330, "root_radius": 110, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 1700, "tip_radius": 320, "root_radius": 105, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 1860, "tip_radius": 310, "root_radius": 100, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 2020, "tip_radius": 300, "root_radius": 95, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 2180, "tip_radius": 290, "root_radius": 90, "teeth": 28, "thickness": 22},
+    {"section": "HP", "x": 2340, "tip_radius": 280, "root_radius": 85, "teeth": 28, "thickness": 22}
+  ],
+  "compressor_stators": [
+    {"section": "LP", "x": 185, "tip_radius": 390, "root_radius": 185, "teeth": 32, "thickness": 16},
+    {"section": "LP", "x": 345, "tip_radius": 380, "root_radius": 180, "teeth": 32, "thickness": 16},
+    {"section": "LP", "x": 505, "tip_radius": 370, "root_radius": 175, "teeth": 32, "thickness": 16},
+    {"section": "LP", "x": 665, "tip_radius": 360, "root_radius": 170, "teeth": 32, "thickness": 16},
+    {"section": "LP", "x": 825, "tip_radius": 350, "root_radius": 165, "teeth": 32, "thickness": 16},
+    {"section": "LP", "x": 985, "tip_radius": 340, "root_radius": 160, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 1465, "tip_radius": 330, "root_radius": 155, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 1625, "tip_radius": 320, "root_radius": 150, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 1785, "tip_radius": 310, "root_radius": 145, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 1945, "tip_radius": 300, "root_radius": 140, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 2105, "tip_radius": 290, "root_radius": 135, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 2265, "tip_radius": 280, "root_radius": 130, "teeth": 32, "thickness": 16},
+    {"section": "HP", "x": 2425, "tip_radius": 270, "root_radius": 125, "teeth": 32, "thickness": 16}
+  ],
+  "combustor": {
+    "x": 2660,
+    "length": 520,
+    "inner_radius": 295,
+    "outer_radius": 365,
+    "open_arc_degrees": [230, 490],
+    "nozzle_count": 16,
+    "outlets_per_nozzle": 2,
+    "nozzle_x": 2820,
+    "nozzle_orbit_radius": 330,
+    "nozzle_outlet_radius": 8,
+    "nozzle_pair_offset": 13,
+    "nozzle_outlet_length": 120
+  },
+  "turbine_stators": [
+    {"section": "HP", "x": 3210, "tip_radius": 310, "root_radius": 165, "teeth": 64, "thickness": 18},
+    {"section": "LP", "x": 3470, "tip_radius": 285, "root_radius": 150, "teeth": 48, "thickness": 18}
+  ],
+  "turbine_rotors": [
+    {"section": "HP", "x": 3280, "tip_radius": 300, "root_radius": 120, "teeth": 87, "thickness": 30},
+    {"section": "LP", "x": 3540, "tip_radius": 275, "root_radius": 110, "teeth": 70, "thickness": 30}
+  ],
+  "diffuser": {
+    "x": 3670,
+    "length": 369,
+    "inner_radius": 245,
+    "outer_radius": 380,
+    "open_arc_degrees": [230, 490]
+  },
+  "afterburner": {
+    "duct_x": 4039,
+    "duct_length": 1861,
+    "flameholder": {"x": 4700, "root_radius": 330, "tip_radius": 410, "teeth": 32, "thickness": 24},
+    "spray_bar_count": 12,
+    "spray_bar_radius": 14,
+    "spray_bar_orbit_radius": 300,
+    "spray_bar_x": 5050,
+    "spray_bar_length": 600
+  },
+  "expected_solids": 80
+}

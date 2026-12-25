@@ -68,10 +68,10 @@
 
 ## 5. V5 主风挡整机外观候选（独立研究构型）
 
-V4.3 的 55 个 PRT 和验收没有改动。新增的 NXWCS 包装根为 [Concorde_Cockpit_NXWCS.prt](../build/cabin-nxwcs-source/assembly/Concorde_Cockpit_NXWCS.prt)、[Concorde_V5_Planar_NXWCS.prt](../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar_NXWCS.prt) 和 [Concorde_V5_Planar_EngineCutaway_NXWCS.prt](../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)。它们不改子零件，通过顶层单位旋转把旧坐标映射为 NX WCS：旧 Z→NX X（机头到机尾）、旧 X→NX Y（横向）、旧 Y→NX Z（向上）。
+V4.3 的 55 个 PRT 和验收没有改动。NXWCS 根装配为 [Concorde_Cockpit_NXWCS.prt](../build/cabin-nxwcs-source/assembly/Concorde_Cockpit_NXWCS.prt)、[Concorde_V5_Planar_NXWCS.prt](../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar_NXWCS.prt) 和新建的 [Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../build/v5-engine-cutaway-mk610/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)。包装根不改子零件，通过顶层变换把旧 Z→NX X（机头到机尾）、旧 X→NX Y（横向）、旧 Y→NX Z（向上）。
 
 主片横向弦宽 850 mm 及五边折点位置均是 CAD_PROPOSAL。850 mm 来自 F-BTSD 正视图宽比 138/180、中央柱约 9 px 和 V4.3 Z=7800 局部外宽 2380 mm 的条件试算；拍摄透视及站位未标定。Bonhams 124 cm 端点方向未知，未当成净透光宽。5 mm 浅曲候选只作面形对照；平面候选五点边界的最佳拟合平面最大残差约 20.67 mm。主片实体厚 10 mm、侧片 8 mm 是图形简化值，不是 Triplex 总层合厚度。
 
 当前保留的 V5 是平面主风挡版。固定驾驶舱 Deck 为**带窗座的实心外观段**，片体是嵌入凹座的实体，不是贯通客舱的透明开口。Deck/Aft 端面相接、Droop/Deck 缝约 4 mm；框与 Deck、玻璃与框的最小间隙约 5 mm。尚未建可信内腔、窗封、紧固和压力舱连续结构，不能作适航或量产结构验收。5 mm 浅曲版只作为面形对照保留，不作为当前 V5 主交付版本。
 
-另有单独的 [V5 平面整机发动机 cutaway NXWCS 展示件](../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)：只打开左外侧一台发动机的短舱外罩，内核由 37 个简化实体表示；独立 NX 回读与罩壳无干涉、最小间隙约 45 mm。级数、叶轮外形与尺寸均为 `CAD_PROPOSAL`，不代表实机 Olympus 593 剖面；这只是展示变体，不替代保留的平面主整机。
+另有单独的 [V5 平面整机 Olympus 593 Mk 610 cutaway NXWCS 展示件](../build/v5-engine-cutaway-mk610/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)：只打开左外侧一台发动机的短舱外罩，核心件含 80 个展示实体：压气机 14 个转子行（7 LP + 7 HP）、6 排有来源依据的 LP 静子与 7 排 CAD_PROPOSAL HP 静子、16 组双出口蒸发喷嘴、1 级 HP 与 1 级 LP 涡轮。独立 NX 回读整机 328 个实体，核心与罩壳无体积干涉，最小间隙 45.03 mm。4039 mm 是核心法兰到法兰口径，7112 mm 是整体安装长度口径；当前可视模块长度 5900 mm 只占用短舱窗口，并非完整安装长度。公开最大直径 1212 mm 也未被当作内部核心壳直径；本展示壳半径 455 mm 是适配现有剖切窗口的 `CAD_PROPOSAL`。站位和半径仍为 `CAD_PROPOSAL`；资料依据见 [Olympus 593 Mk 610 来源汇编](olympus-593-mk610-sources.md)。旧 37 实体通用 cutaway 保留作对照。

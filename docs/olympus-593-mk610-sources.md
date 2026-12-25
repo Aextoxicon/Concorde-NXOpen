@@ -152,3 +152,11 @@
 - https://aiaa.org/wp-content/uploads/2024/12/rfp-lets-re-engine-the-concorde_final-1.pdf
 - https://www.christies.com/en/lot/lot-4181149
 - https://collection.sciencemuseumgroup.org.uk/objects/co30502/rolls-royce-olympus-593-mark-3b-aero-engine-c-1969
+
+## 10. CAD 实施状态（2026-12-25）
+
+- 新 NXWCS cutaway 根：[Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../build/v5-engine-cutaway-mk610/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)。原有 V4.3、平面 V5 与 37 实体通用 cutaway 均保留。
+- 核心本地件：[CM_L_EngineCoreMk610.prt](../build/v5-engine-cutaway-mk610/assembly/CM_L_EngineCoreMk610.prt)，按 NX WCS X 轴建模；80 个独立展示实体。
+- 拓扑使用 14 个压气机转子行（7 LP + 7 HP）、6 个有来源依据的 LP 静子行、7 个明确标作 `CAD_PROPOSAL` 的 HP 静子行、16 组双出口蒸发喷嘴、单级 HP/LP 涡轮。涡轮使用公开 HP 87 转子叶片、LP 70 转子叶片，以及 32/24 段静子计数作为齿形示意。
+- 4039 mm 法兰长度是公开核心机尺度，7112 mm 是不同测量端点的整体安装长度，1212 mm 是公开最大直径；本 cutaway 只在现有 6100 mm 短舱窗口内显示 5900 mm 的核心/加力模块。455 mm 核心壳半径是适配该内部展示窗口的 `CAD_PROPOSAL`，不是把 1212 mm 最大直径当成核心尺寸。轴向安装位置、级间站位、半径、压气机叶片轮廓和加力件尺寸仍属 `CAD_PROPOSAL`。
+- 独立 NX 回读：[核心审计](../build/v5-engine-cutaway-mk610/assembly/mk610-core-audit.json)、[罩壳间隙审计](../build/v5-engine-cutaway-mk610/assembly/mk610-cutaway-audit.json)、[整机轴向审计](../build/v5-engine-cutaway-mk610/assembly/mk610-nxwcs-audit.json)和[V5 驾驶舱回归](../build/v5-engine-cutaway-mk610/assembly/mk610-v5-audit.json)。核心共 80 个实体，罩壳无干涉，最小间隙 45.03 mm；整机 328 个实体，主窗厚度回读 10 mm。

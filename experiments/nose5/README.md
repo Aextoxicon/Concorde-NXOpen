@@ -52,8 +52,10 @@ python scripts/v5_windscreen/view.py (Split-Path $d)
 
 独立 NX 审计示例读数：Deck–Aft 接口 0 mm 面接触，Droop–Deck 缝 4 mm；Deck–框最小间隙 5 mm，框–玻璃约 5 mm。pane 10 mm Y 厚度是模型值。主片的产线装配密封、框粘接和贯通客舱几何仍需正式截面资料。
 
-## Olympus 593 内部 cutaway 展示件
+## Olympus 593 Mk 610 public-topology cutaway
 
-在平面 V5 全机外观版上另建了 [NXWCS cutaway 根装配](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)和[发动机展示图](../../build/v5-engine-cutaway-v5/engine-cutaway-view.png)。旧坐标源码 cutaway 根为 [Concorde_V5_Planar_EngineCutaway.prt](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway.prt)。左外侧短舱开了一个展示窗，其余三台发动机保持封闭。新引擎件含 37 个独立实体；[NXWCS 审计](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS-audit.json)回读其与罩壳无体积干涉，最小间隙约 45 mm。
+最新独立展示根是 [Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../../build/v5-engine-cutaway-mk610/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)。左外侧短舱开一个展示窗，其余三台发动机保持封闭。核心件 [CM_L_EngineCoreMk610.prt](../../build/v5-engine-cutaway-mk610/assembly/CM_L_EngineCoreMk610.prt) 以 NX WCS 局部 X 轴建模，再按安装位置放入整机；[核心审计](../../build/v5-engine-cutaway-mk610/assembly/mk610-core-audit.json)、[cutaway 间隙审计](../../build/v5-engine-cutaway-mk610/assembly/mk610-cutaway-audit.json)和[整机 NXWCS 审计](../../build/v5-engine-cutaway-mk610/assembly/mk610-nxwcs-audit.json)记录回读结果。
 
-[engine_visual.json](../../parameters/engine_visual.json) 中的压气机转/静子、8 个燃烧筒、两级涡轮和加力段全部是**内部外观 CAD_PROPOSAL**，不代表 Olympus 593 的真实级数、流道或尺寸。展示件是可视剖切，不是原厂 engine cutaway 图的复原，也不替代热端、叶片或燃烧器结构分析；平面 V5 主整机根装配未被改动。
+资料依据见 [Olympus 593 Mk 610 公开资料汇编](../../docs/olympus-593-mk610-sources.md)。模型包含 7+7 个压气机转子行、6 个有资料依据的 LP 静子行及 7 个提案 HP 静子行、16 组双出口蒸发喷嘴、1 级 HP 与 1 级 LP 涡轮。涡轮叶片/静子分段数采用公开计数；轴向站位和半径均为 **CAD_PROPOSAL**。4039 mm 是核心法兰到法兰口径，7112 mm 是整机安装长度口径；当前剖切只显示 5900 mm 模块，在 6100 mm 开口两端各留 100 mm。公开最大直径 1212 mm 没有直接套到内部核心壳；本 cutaway 的 455 mm 壳半径是适配短舱窗口的提案尺寸。
+
+旧版 37 实体通用展示根仍在 [Concorde_V5_Planar_EngineCutaway_NXWCS.prt](../../build/v5-engine-cutaway-v5/assembly/Concorde_V5_Planar_EngineCutaway_NXWCS.prt)，其级数、8 个燃烧筒和尺寸全部是旧 `engine_visual.json` 的 CAD_PROPOSAL，不代表 Mk 610。

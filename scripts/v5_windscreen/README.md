@@ -55,7 +55,7 @@ if (Test-Path (Split-Path $out)) { throw 'Choose a fresh directory' }
 
 Build the curved local nose and full root in separate fresh directories. The two audited full roots from this study are linked in [the V5 nose study](../../experiments/nose5/README.md). The 10 mm main pane and the solid Deck are display proposals; the Deck is not a through-window pressure shell.
 
-## Optional engine cutaway
+## Legacy generic engine cutaway (comparison only)
 
 `parameters/engine_visual.json` defines the generic module arrangement as `CAD_PROPOSAL`. It places one cutaway at the port outboard engine position derived from the existing pod/bores parameters. The module has 37 separate bodies: a lower cradle, six compressor rotors, five stator rows, eight combustor cans, two turbine rotors and stator rows, and a flameholder/spray-bar set. Counts and dimensions are illustrative, not an as-built Olympus 593 description.
 
@@ -84,19 +84,25 @@ The standard planar V5 root remains untouched. The optional cutaway opens only o
 
 `export_v5_full.py` creates occurrence-aware meshes and a `preview.py` scene. `render_v5_comparison.py` renders the two integrated roots with the same camera when the expected `build/v5-integrated-planar` and `build/v5-integrated-curved` outputs exist.
 
-## Engine cutaway study
+## Mk 610 public-topology cutaway
 
-`parameters/engine_visual.json` defines a `CAD_PROPOSAL` module layout in the NX WCS. `engine_detail.py` builds 37 separate solids: a lower support arc, compressor rotor/stator wheels, eight combustor cans, two turbine rotor/stator rows and an afterburner flameholder/spray bars. It is a visual arrangement, not a sourced Olympus 593 stage or dimensional model.
+`parameters/engine_visual_mk610.json` separates published Mk 610 topology from proposed station coordinates and flow-path radii. The source facts used here are a 4039 mm core flange length, 7112 mm overall installation length, 7+7 compressor rotor rows, 16 double-outlet evaporator nozzles, one HP and one LP turbine stage, and public turbine blade/segment counts. Six LP stator rows are documented; the seven HP stator outlines are explicitly a visual proposal because the HP stator-row count was not found in the public material. The published 1212 mm maximum diameter is not used as the internal core shell diameter; the 455 mm shell radius is a `CAD_PROPOSAL` fitted inside the existing pod cutaway. The displayed local engine PRT is NX WCS, with X axial, Y lateral and Z vertical. Its 5900 mm display envelope leaves 100 mm at each end of the existing 6100 mm cutaway aperture; this is not a model of the full 7112 mm installation envelope.
 
-`integrate_engine_cutaway.py` takes a source-generated planar V5 `assembly/` folder and a fresh output `assembly/` directory. It opens only the left outboard cowling, places the engine core at X≈−5665, Y≈−1860, Z=39000, and leaves the other three engines closed. Then run `audit_engine_cutaway.py` and `audit_v5_full.py` in separate NX processes. The engine audit checks all 37 core solids against the cutaway cowling; `render_engine_cutaway.py` renders the full aircraft and close-up.
+`engine_detail_mk610.py` builds 80 visual solids. `integrate_engine_cutaway_mk610.py` takes the source-generated planar V5 assembly and a fresh output directory, cuts only the port outboard cowling and creates an NXWCS root. The old generic 37-solid cutaway remains available as a comparison. New stage positions, rotor/stator outline radii, most compressor blade counts and the proposed HP stator count remain `CAD_PROPOSAL`.
 
 ```powershell
 $source = Join-Path $PWD 'build/v5-color2-integrated-planar/assembly'
-$out = Join-Path $PWD 'build/v5-engine-cutaway-new/assembly'
+$out = Join-Path $PWD 'build/v5-engine-cutaway-mk610/assembly'
 if (Test-Path (Split-Path $out)) { throw 'Choose a fresh directory' }
-& $nx -nx (Resolve-Path scripts/v5_windscreen/integrate_engine_cutaway.py).Path -args $source $out
-& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_engine_cutaway.py).Path `
-    -args (Join-Path $out 'Concorde_V5_Planar_EngineCutaway.prt') engine-audit.json
+$root = Join-Path $out 'Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt'
+$legacyRoot = Join-Path $out 'Concorde_V5_Planar_EngineCutaway_Mk610_LegacySource.prt'
+& $nx -nx (Resolve-Path scripts/v5_windscreen/integrate_engine_cutaway_mk610.py).Path -args $source $out
+& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_engine_detail_mk610.py).Path `
+    -args (Join-Path $out 'CM_L_EngineCoreMk610.prt') (Join-Path $out 'mk610-core-audit.json')
+& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_engine_cutaway_mk610.py).Path `
+    -args $root (Join-Path $out 'mk610-cutaway-audit.json')
+& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_nx_wcs.py).Path `
+    -args $root (Join-Path $out 'mk610-nxwcs-audit.json')
 & $nx -nx (Resolve-Path scripts/v5_windscreen/audit_v5_full.py).Path `
-    -args (Join-Path $out 'Concorde_V5_Planar_EngineCutaway.prt') planar v5-audit.json
+    -args $legacyRoot planar v5-audit.json
 ```

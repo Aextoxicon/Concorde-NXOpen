@@ -1,6 +1,6 @@
 # Concorde · 来源索引 / Source register
 
-[数据摘要 / Data summary](data-summary.md) · [中文首页](../README.zh-CN.md) · [English](../README.md)
+[数据摘要 / Data summary](data-summary.md) · [Olympus 593 Mk 610 source register](olympus-593-mk610-sources.md) · [中文首页](../README.zh-CN.md) · [English](../README.md)
 
 2026-12-23 快照。覆盖本地公开资料台账 PS-01–66、旧索引 S01–20 和本次补充的实机图片及背景页。编号数不是独立证据数。外链是检索入口，不表示已核到原图、链接仍可访问或获准转载。未打包第三方图片、手册或受限数据。
 

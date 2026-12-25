@@ -12,7 +12,7 @@ import profiles
 from windows import check,option,session,update
 
 
-def extrude_polygon(part,points,depth,name,color):
+def extrude_polygon(part,points,depth,name,color,direction=(0.,0.,1.)):
     vertices=[nx.Point3d(*map(float,p)) for p in points]
     lines=[part.Curves.CreateLine(a,b) for a,b in zip(vertices,vertices[1:]+vertices[:1])]
     builder=part.Features.CreateExtrudeBuilder(None)
@@ -22,7 +22,7 @@ def extrude_polygon(part,points,depth,name,color):
         rule=part.ScRuleFactory.CreateRuleBaseCurveDumb(lines)
         section.AddToSection([rule],lines[0],None,None,vertices[0],nx.Section.Mode.Create,False)
         builder.Section=section
-        builder.Direction=part.Directions.CreateDirection(vertices[0],nx.Vector3d(0.,0.,1.),option)
+        builder.Direction=part.Directions.CreateDirection(vertices[0],nx.Vector3d(*map(float,direction)),option)
         builder.Limits.StartExtend.Value.RightHandSide='0'
         builder.Limits.EndExtend.Value.RightHandSide=str(float(depth))
         feature=builder.CommitFeature();feature.SetName(name)
