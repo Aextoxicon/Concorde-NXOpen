@@ -159,7 +159,7 @@ def hull(moving):
             print('Opening',key,flush=True)
             opening=cockpit.inset(points,-SEAT_OUTSET) if five else points
             cockpit.clip(p,opening,'Seat'+key)
-    finish(p,130)
+    finish(p,129)
 
 
 if __name__=='__main__':

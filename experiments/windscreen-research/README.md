@@ -2,7 +2,7 @@
 
 研究流程：[航空资料](../../.agents/skills/aviation-research/SKILL.md) · [浏览器检索](../../.agents/skills/browser-research/SKILL.md) · [图像量测](../../.agents/skills/image-metrology/SKILL.md)
 
-**结论：有理由试做下缘带折点的五边轮廓；还不能确定量产玻璃的曲率。** 已生成平面与浅曲两套独立整机外观候选；两者共用同一源码机体基线和机鼻接口，量产面形仍未知。本研究不改 V4.3 定版，也不把外部原图存入仓库。
+**结论：保留带折点下缘的平面主风挡版作为当前 V5 整机外观候选。** 浅曲版只作为面形对照研究保留；两者共用同一源码机体基线和机鼻接口，量产面形仍未知。本研究不改 V4.3 定版，也不把外部原图存入仓库。
 
 ## 证据与限制
 
@@ -90,7 +90,7 @@ Y/Z 向的双曲候选半径见 `candidates.json`。这些候选的 1240 mm 都�
 - [Concorde_V5_Curved5.prt](../../build/v5-integrated-curved/assembly/Concorde_V5_Curved5.prt) · [curved audit](../../build/v5-integrated-curved/assembly/v5-audit-nested.json)
 - [same-camera comparison](../../build/v5-main-variants-final.png)
 
-两版根装配各含 9 个顶层组件、255 个实体实例、248 个实体体、49 种被引用 PRT，第二个 NX 会话回读未加载件为 0。AftFuselage、窗框、玻璃、Droop 与 Deck 的位置均按同一 WCS 建立；Droop/Deck 纵缝约 4 mm，Deck/Aft 为端面接触。V5.2 曲面主片的局部拱高约 4.874 mm；平面主片对五个外缘点的最佳拟合平面残差最大约 20.67 mm。主片 10 mm、侧片 8 mm 都是图形简化值，未代表 Triplex 完整层合厚度。
+保留的平面根装配含 9 个顶层组件、255 个实体实例、248 个实体体、49 种被引用 PRT，第二个 NX 会话回读未加载件为 0。AftFuselage、窗框、玻璃、Droop 与 Deck 的位置均按同一 WCS 建立；Droop/Deck 纵缝约 4 mm，Deck/Aft 为端面接触。平面主片对五个外缘点的最佳拟合平面残差最大约 20.67 mm。主片 10 mm、侧片 8 mm 都是图形简化值，未代表 Triplex 完整层合厚度。浅曲版只用于对照，不作为当前保留版本。
 
 V5 Deck 是带窗座的**实心外观段**，玻璃嵌在凹座中，窗片不是贯通客舱的压力壳开口；整机不包含可信驾驶舱内腔、密封/紧固件或压力舱验证。整机审计检查了组件引用、窗座射线、框/玻璃间距和 V5 关键接口；不能把它作为适航或量产结构验证。平面/浅曲差异仍是外观假设，未证明原机选用了哪一种。
 

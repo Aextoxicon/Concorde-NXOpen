@@ -33,11 +33,13 @@ python scripts/v5_windscreen/view.py (Split-Path $d)
 
 ## V5.2 整机外观集成
 
-两版独立整机根装配：
+当前保留的整机根装配是平面主风挡版：
 
-- 平面主片：[Concorde_V5_Planar.prt](../../build/v5-integrated-planar/assembly/Concorde_V5_Planar.prt)
-- 5mm 浅曲主片：[Concorde_V5_Curved5.prt](../../build/v5-integrated-curved/assembly/Concorde_V5_Curved5.prt)
-- 同机位对照：[v5-main-variants-final.png](../../build/v5-main-variants-final.png)
+- 平面主片：[Concorde_V5_Planar.prt](../../build/v5-color2-integrated-planar/assembly/Concorde_V5_Planar.prt)
+- 平面版审计：[v5-audit-color2.json](../../build/v5-color2-integrated-planar/assembly/v5-audit-color2.json)
+- 平面版对照图：[v5-main-variants-color129-final.png](../../build/v5-main-variants-color129-final.png)
+
+5 mm 浅曲版 [Concorde_V5_Curved5.prt](../../build/v5-color2-integrated-curved/assembly/Concorde_V5_Curved5.prt) 仅作为面形对照研究保留，不作为当前 V5 主交付版本。
 
 整机从源码重建的 `CM_` 机体、舷窗、舱门、机翼、尾翼和短舱中取叶件；将前段到 Z=10600 替换为 V5 机鼻段，再用 NXOpen 装配到同一坐标系。每版 9 个顶层组件、255 个实体实例、248 个实体体、49 种被引用 PRT；独立 NX 会话回读为 0 个未加载件。[planar audit](../../build/v5-integrated-planar/assembly/v5-audit-nested.json) / [curved audit](../../build/v5-integrated-curved/assembly/v5-audit-nested.json) 记录组件闭包、主窗射线、间隙和新 V5 件干涉状态。
 

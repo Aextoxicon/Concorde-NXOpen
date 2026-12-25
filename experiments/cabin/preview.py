@@ -35,7 +35,8 @@ def render(w,h,center,span,sign,tilt=0,full=False,yaw=0):
         if name.endswith('Frame'):color=[51,78,90]
         elif name.endswith('Glass'):color=[22,107,139]
         elif name.endswith('Panel'):color=[96,167,172]
-        elif name=='Fuselage':color=[201,218,228]
+        elif name in ('Fuselage','V5_Deck','V51_Deck','V5_Droop','V51_Droop','V5_AftFuselage'):
+            color=[201,218,228]
         elif name=='Fin':color=[118,152,179]
         elif '_' in name:color=[99,135,152]
         norm=np.cross(m[:,1]-m[:,0],m[:,2]-m[:,0]);norm/=np.maximum(1e-12,np.linalg.norm(norm,axis=1))[:,None]

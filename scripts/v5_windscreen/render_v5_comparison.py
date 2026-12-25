@@ -12,7 +12,7 @@ import preview
 root=Path(sys.argv[1]).resolve()
 planar=root/'v5-integrated-planar'
 curved=root/'v5-integrated-curved'
-out=root/'v5-main-variants.png'
+out=root/(sys.argv[2] if len(sys.argv)>2 else 'v5-main-variants.png')
 if out.exists():raise FileExistsError(out)
 
 
