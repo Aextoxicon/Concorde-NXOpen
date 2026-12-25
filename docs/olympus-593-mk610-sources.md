@@ -155,8 +155,11 @@
 
 ## 10. CAD 实施状态（2026-12-25）
 
-- 新 NXWCS cutaway 根：[Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../build/v5-engine-cutaway-mk610/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)。原有 V4.3、平面 V5 与 37 实体通用 cutaway 均保留。
-- 核心本地件：[CM_L_EngineCoreMk610.prt](../build/v5-engine-cutaway-mk610/assembly/CM_L_EngineCoreMk610.prt)，按 NX WCS X 轴建模；80 个独立展示实体。
-- 拓扑使用 14 个压气机转子行（7 LP + 7 HP）、6 个有来源依据的 LP 静子行、7 个明确标作 `CAD_PROPOSAL` 的 HP 静子行、16 组双出口蒸发喷嘴、单级 HP/LP 涡轮。涡轮使用公开 HP 87 转子叶片、LP 70 转子叶片，以及 32/24 段静子计数作为齿形示意。
-- 4039 mm 法兰长度是公开核心机尺度，7112 mm 是不同测量端点的整体安装长度，1212 mm 是公开最大直径；本 cutaway 只在现有 6100 mm 短舱窗口内显示 5900 mm 的核心/加力模块。455 mm 核心壳半径是适配该内部展示窗口的 `CAD_PROPOSAL`，不是把 1212 mm 最大直径当成核心尺寸。轴向安装位置、级间站位、半径、压气机叶片轮廓和加力件尺寸仍属 `CAD_PROPOSAL`。
-- 独立 NX 回读：[核心审计](../build/v5-engine-cutaway-mk610/assembly/mk610-core-audit.json)、[罩壳间隙审计](../build/v5-engine-cutaway-mk610/assembly/mk610-cutaway-audit.json)、[整机轴向审计](../build/v5-engine-cutaway-mk610/assembly/mk610-nxwcs-audit.json)和[V5 驾驶舱回归](../build/v5-engine-cutaway-mk610/assembly/mk610-v5-audit.json)。核心共 80 个实体，罩壳无干涉，最小间隙 45.03 mm；整机 328 个实体，主窗厚度回读 10 mm。
+- 最新独立 NXWCS cutaway 根：[Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../build/v5-engine-cutaway-mk610-type28-final/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)。V4.3、平面 V5、37 实体通用 cutaway 和此前 Mk 610 版本均保留。
+- 核心本地件：[CM_L_EngineCoreMk610.prt](../build/v5-engine-cutaway-mk610-type28-final/assembly/CM_L_EngineCoreMk610.prt)，按 NX WCS X 轴建模；133 个实体，包括公开结构计数和未定位置的支承/热端显示件。
+- 1–3 的结构示意：5 根空心预旋支板、6 根中间机匣翼形支板、5 个轴承环、两个附件箱、P3 防冰管；燃烧室内外火焰筒与 16 根蒸发器馈管；扩压外壳、4 段阶梯内锥、10 根空心叶片和 LP 轴断裂检测环。各站位、截面和尺寸均是 `CAD_PROPOSAL`。涡轮每片 HP/LP 转子 18/8 个冷却孔与 HP 静子每片 21 个冷却槽按公开计数切在**各一个代表叶片**上，并未按 87/70 片全量复制；静子 32/24 段计数以简化齿形示意。材料分区用 NX 颜色作显示映射，未赋真实材料属性。
+- 4 的 Type 28 模块：[Ground21 状态 PRT](../build/v5-engine-cutaway-mk610-type28-final/assembly/CM_L_Type28DualNozzle_Ground21.prt)、[Supersonic0 状态 PRT](../build/v5-engine-cutaway-mk610-type28-final/assembly/CM_L_Type28DualNozzle_Supersonic0.prt)和[ReverseProposal 状态 PRT](../build/v5-engine-cutaway-mk610-type28-final/assembly/CM_L_Type28DualNozzle_ReverseProposal.prt)。公开双联次喷管包络 2800×1550 mm，地面桶角 21°、超音速状态 0°；反推只确认“铲斗闭合并前偏排气”，没有数值角。ReverseProposal 60°是 CAD 提案。三份 PRT 是静态展示状态，没有NX运动仿真。
+- 4039 mm 是核心法兰到法兰尺度，7112 mm 是不同端点的整体安装长，1212 mm 是公开最大直径；当前核心/加力显示段长 5900 mm，455 mm 核心壳半径是适配短舱窗口的提案尺寸。HP 静子排数、精确轴向站位、流道半径、叶型与 actuator 行程仍为 `UNKNOWN` 或 `CAD_PROPOSAL`。
+- 独立回读：[核心审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-core-audit.json)、[Type 28 状态审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-type28-state-audit-v2.json)、[短舱/机翼间隙审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-cutaway-audit-v2.json)、[整机 NXWCS 审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-nxwcs-audit-v2.json)和[V5 驾驶舱回归](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-v5-audit-v2.json)。核心与罩壳最小间隙 34 mm；Type 28 与 port wing 的最近距离 83.66 mm；无体积干涉。整机 473 个实体、未加载件 0、主窗厚度回读 10 mm。
+
+证据限制：本次详细结构沿用 §4 的 Air France/Rolls-Royce 培训资料二次整理摘要；未取得原始培训手册或工厂 CAD 图。当前资料能支持拓扑/计数，不支持新增结构的具体坐标与尺寸。

@@ -19,7 +19,14 @@
     "hp_turbine_rotor_blades": 87,
     "hp_turbine_stator_segments": 32,
     "lp_turbine_rotor_blades": 70,
-    "lp_turbine_stator_segments": 24
+    "lp_turbine_stator_segments": 24,
+    "inlet_hollow_struts": 5,
+    "intercase_support_struts": 6,
+    "bearing_count": 5,
+    "diffuser_hollow_vanes": 10,
+    "type28_dual_secondary_width_mm": 2800,
+    "type28_dual_secondary_height_mm": 1550,
+    "type28_primary_pins_per_engine": 3
   },
   "mount": {
     "legacy_position_mm": [-5665, -1860, 39100],
@@ -35,6 +42,26 @@
     "case_outer_radius_mm": 455,
     "case_inner_radius_mm": 425,
     "case_open_arc_degrees": [230, 490]
+  },
+  "spools": [
+    {"section": "LP", "x": 0, "length": 3600, "inner_radius": 50, "outer_radius": 70, "stator_bore_radius": 100},
+    {"section": "HP", "x": 1160, "length": 2350, "inner_radius": 20, "outer_radius": 40, "stator_bore_radius": 60}
+  ],
+  "support_structures": {
+    "inlet": {"x": 20, "strut_count": 5, "inner_radius": 95, "outer_radius": 425, "chord": 50, "thickness": 22, "wall": 3},
+    "intercase": {"x": 1150, "strut_count": 6, "inner_radius": 100, "outer_radius": 425, "chord": 60, "thickness": 24},
+    "bearings": [
+      {"number": 1, "section": "LP", "x": 65, "length": 24},
+      {"number": 2, "section": "HP", "x": 1280, "length": 20},
+      {"number": 3, "section": "HP", "x": 2550, "length": 20},
+      {"number": 4, "section": "LP", "x": 3370, "length": 20},
+      {"number": 5, "section": "LP", "x": 3590, "length": 20}
+    ],
+    "gearboxes": [
+      {"side": "Port", "x": 1260, "length": 240, "center_y": -140, "center_z": -430, "width_y": 120, "height_z": 70},
+      {"side": "Stbd", "x": 1260, "length": 240, "center_y": 140, "center_z": -430, "width_y": 120, "height_z": 70}
+    ],
+    "p3_anti_ice_duct": {"x": 20, "length": 200, "center_y": 0, "center_z": 460, "radius": 6}
   },
   "compressor_rotors": [
     {"section": "LP", "x": 100, "tip_radius": 400, "root_radius": 150, "teeth": 28, "thickness": 22},
@@ -70,11 +97,12 @@
   "combustor": {
     "x": 2660,
     "length": 520,
-    "inner_radius": 295,
-    "outer_radius": 365,
-    "open_arc_degrees": [230, 490],
+    "inner_liner": {"inner_radius": 295, "outer_radius": 310},
+    "outer_liner": {"inner_radius": 350, "outer_radius": 365},
     "nozzle_count": 16,
     "outlets_per_nozzle": 2,
+    "evaporator_feed_radius": 5,
+    "evaporator_feed_length": 160,
     "nozzle_x": 2820,
     "nozzle_orbit_radius": 330,
     "nozzle_outlet_radius": 8,
@@ -92,19 +120,80 @@
   "diffuser": {
     "x": 3670,
     "length": 369,
-    "inner_radius": 245,
-    "outer_radius": 380,
-    "open_arc_degrees": [230, 490]
+    "outer_case_inner_radius": 365,
+    "outer_case_outer_radius": 380,
+    "inner_cone": {"inner_start_radius": 230, "outer_start_radius": 242, "inner_end_radius": 285, "outer_end_radius": 297, "segments": 4},
+    "vane_count": 10,
+    "vane_inner_radius": 297,
+    "vane_outer_radius": 365,
+    "vane_x": 3670,
+    "vane_chord": 85,
+    "vane_thickness": 12,
+    "shaft_break_detector_x": 3635,
+    "shaft_break_detector_length": 20
   },
   "afterburner": {
     "duct_x": 4039,
     "duct_length": 1861,
-    "flameholder": {"x": 4700, "root_radius": 330, "tip_radius": 410, "teeth": 32, "thickness": 24},
+    "flameholder": {"x": 4700, "hub_radius": 250, "root_radius": 330, "tip_radius": 410, "teeth": 32, "thickness": 24},
     "spray_bar_count": 12,
     "spray_bar_radius": 14,
     "spray_bar_orbit_radius": 300,
     "spray_bar_x": 5050,
     "spray_bar_length": 600
   },
-  "expected_solids": 80
+  "cooling_detail": {
+    "hole_radius_mm": 2,
+    "hp_holes_per_representative_blade": 18,
+    "lp_holes_per_representative_blade": 8,
+    "hp_stator_segments": 32,
+    "hp_blades_per_segment": 2,
+    "hp_cooling_slots_per_representative_blade": 21,
+    "slot_radial_length_mm": 7,
+    "slot_tangential_width_mm": 2,
+    "sample_blade_angle_degrees": 310,
+    "evidence": "Public counts per blade; hole locations and diameter are CAD_PROPOSAL."
+  },
+  "material_display": {
+    "lp_titanium_color": 144,
+    "hp_front_titanium_rows": 3,
+    "hp_titanium_color": 144,
+    "hp_rear_nimonic90_color": 184,
+    "turbine_nimonic_cooled_color": 201,
+    "combustor_nickel_alloy_color": 186,
+    "evidence": "Public material zones; NX display colors are visual-only mapping."
+  },
+  "type28_nozzle": {
+    "evidence": "Type 28 TRA topology and operating angles are documented; component detail geometry is CAD_PROPOSAL.",
+    "published": {
+      "dual_secondary_width_mm": 2800,
+      "dual_secondary_height_mm": 1550,
+      "ground_bucket_angle_deg": 21,
+      "supersonic_bucket_angle_deg": 0,
+      "reverse_state": "buckets closed and exhaust turned forward",
+      "primary_pins_per_engine": 3
+    },
+    "proposal": {
+      "legacy_axial_start_mm": 45100,
+      "engine_center_spacing_mm": 1330,
+      "module_length_mm": 2450,
+      "primary_stages": [
+        {"x": 0, "length": 180, "inner_radius": 420, "outer_radius": 435},
+        {"x": 180, "length": 180, "inner_radius": 390, "outer_radius": 405},
+        {"x": 360, "length": 180, "inner_radius": 360, "outer_radius": 375}
+      ],
+      "petal_count": 12,
+      "petal_edge_gap_deg": 4,
+      "bucket_hinge_x": 1400,
+      "bucket_inner_radius_mm": 420,
+      "bucket_outer_radius_mm": 775,
+      "bucket_width_per_bucket_mm": 1400,
+      "exit_support_outer_radius_mm": 735,
+      "reverse_linkage_angle_deg": 60,
+      "primary_actuators_per_engine": 3,
+      "air_motor_count": 1,
+      "ball_screw_count": 1
+    }
+  },
+  "expected_solids": 133
 }

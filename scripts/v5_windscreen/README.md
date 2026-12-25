@@ -88,21 +88,25 @@ The standard planar V5 root remains untouched. The optional cutaway opens only o
 
 `parameters/engine_visual_mk610.json` separates published Mk 610 topology from proposed station coordinates and flow-path radii. The source facts used here are a 4039 mm core flange length, 7112 mm overall installation length, 7+7 compressor rotor rows, 16 double-outlet evaporator nozzles, one HP and one LP turbine stage, and public turbine blade/segment counts. Six LP stator rows are documented; the seven HP stator outlines are explicitly a visual proposal because the HP stator-row count was not found in the public material. The published 1212 mm maximum diameter is not used as the internal core shell diameter; the 455 mm shell radius is a `CAD_PROPOSAL` fitted inside the existing pod cutaway. The displayed local engine PRT is NX WCS, with X axial, Y lateral and Z vertical. Its 5900 mm display envelope leaves 100 mm at each end of the existing 6100 mm cutaway aperture; this is not a model of the full 7112 mm installation envelope.
 
-`engine_detail_mk610.py` builds 80 visual solids. `integrate_engine_cutaway_mk610.py` takes the source-generated planar V5 assembly and a fresh output directory, cuts only the port outboard cowling and creates an NXWCS root. The old generic 37-solid cutaway remains available as a comparison. New stage positions, rotor/stator outline radii, most compressor blade counts and the proposed HP stator count remain `CAD_PROPOSAL`.
+`engine_detail_mk610.py` builds the 133-solid core display. The casing, compressor/turbine rotor and stator sectors, flameholder and two spool drums share the same 100° opening. Five inlet struts, six intermediate-case struts, five bearing rings, two gearbox boxes and a P3 anti-ice duct are explicit structure proposals. The combustor has two annular flame tubes and feed tubes; the diffuser has four stepped cone segments, ten hollow vanes and an LP shaft-break detector ring. Cooling holes/slots are actual cuts in one representative HP/LP turbine blade each and one HP stator blade, not a repeated full-row hole pattern. Material regions use NX display colors only.
+
+`type28_nozzle_mk610.py` creates static Ground21 (21°), Supersonic0 (0°) and ReverseProposal (60° proposal) dual-nozzle PRTs. The ground state is integrated into the new root. Its overall envelope uses the documented 2800×1550 mm dual-nozzle dimensions; petal count, center spacing, buckets, actuator geometry and reverse linkage angle remain proposals. These PRTs do not contain a motion simulation. The old generic 37-solid cutaway and earlier Mk 610 builds remain available as comparison versions.
 
 ```powershell
 $source = Join-Path $PWD 'build/v5-color2-integrated-planar/assembly'
-$out = Join-Path $PWD 'build/v5-engine-cutaway-mk610/assembly'
+$out = Join-Path $PWD 'build/v5-engine-cutaway-mk610-next/assembly'
 if (Test-Path (Split-Path $out)) { throw 'Choose a fresh directory' }
 $root = Join-Path $out 'Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt'
 $legacyRoot = Join-Path $out 'Concorde_V5_Planar_EngineCutaway_Mk610_LegacySource.prt'
 & $nx -nx (Resolve-Path scripts/v5_windscreen/integrate_engine_cutaway_mk610.py).Path -args $source $out
 & $nx -nx (Resolve-Path scripts/v5_windscreen/audit_engine_detail_mk610.py).Path `
     -args (Join-Path $out 'CM_L_EngineCoreMk610.prt') (Join-Path $out 'mk610-core-audit.json')
+& $nx -nx (Resolve-Path scripts/v5_windscreen/audit_type28_nozzle_mk610.py).Path `
+    -args $out (Join-Path $out 'mk610-type28-state-audit.json')
 & $nx -nx (Resolve-Path scripts/v5_windscreen/audit_engine_cutaway_mk610.py).Path `
     -args $root (Join-Path $out 'mk610-cutaway-audit.json')
 & $nx -nx (Resolve-Path scripts/v5_windscreen/audit_nx_wcs.py).Path `
     -args $root (Join-Path $out 'mk610-nxwcs-audit.json')
 & $nx -nx (Resolve-Path scripts/v5_windscreen/audit_v5_full.py).Path `
-    -args $legacyRoot planar v5-audit.json
+    -args $legacyRoot planar mk610-v5-audit.json
 ```

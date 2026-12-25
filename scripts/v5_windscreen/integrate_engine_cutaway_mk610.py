@@ -10,6 +10,7 @@ sys.path.insert(0,str(repo/'experiments/windows'));sys.path.insert(0,str(repo/'s
 import NXOpen as nx
 import build
 import engine_detail_mk610
+import type28_nozzle_mk610
 import layout
 from windows import check,session
 
@@ -96,9 +97,16 @@ def build_variant():
     make_cutaway_cowl(source/'CM_L_Cowling.prt')
     core_path=engine_detail_mk610.build_engine_core(out,'CM_L_EngineCoreMk610',config_path)
     check(core_path==build.path('CM_L_EngineCoreMk610'),str(core_path))
+    type28_parts={}
+    for state in type28_nozzle_mk610.STATES:
+        path,count=type28_nozzle_mk610.build_type28_nozzle_state(out,state,config_path=config_path)
+        type28_parts[state]=dict(path=path,count=count)
 
+    type28_position=(legacy_position[0],legacy_position[1],
+                     float(spec['type28_nozzle']['proposal']['legacy_axial_start_mm']))
+    ground_nozzle=type28_parts['Ground21']['path'].stem
     left_children=[('CM_L_Intake',(0.,0.,0.)),('CM_L_Cowling_Mk610Cutaway',(0.,0.,0.)),
-                   ('CM_L_Nozzle_1',(0.,0.,0.)),('CM_L_Nozzle_2',(0.,0.,0.)),
+                   (ground_nozzle,type28_position,CORE_TO_LEGACY_FIELDS),
                    ('CM_L_EngineCoreMk610',legacy_position,CORE_TO_LEGACY_FIELDS)]
     assembly('CM_L_Nacelle_Mk610Cutaway',left_children)
     assembly('CM_R_Nacelle',[(name,(0.,0.,0.)) for name in
@@ -138,6 +146,9 @@ def build_variant():
                 published_overall_installation_length_mm=spec['source_facts']['overall_installation_length_mm'],
                 display_module_length_mm=spec['core']['display_length_mm'],
                 engine_core_solids=spec['expected_solids'],
+                type28_nozzle_state='Ground21',type28_state_files={state:item['path'].name
+                                                                    for state,item in type28_parts.items()},
+                type28_state_solids={state:item['count'] for state,item in type28_parts.items()},
                 topology=dict(lp_compressor_rotors=7,hp_compressor_rotors=7,
                               lp_stators_documented=6,hp_stators_visual_proposal=7,
                               evaporator_nozzles=16,outlets_per_nozzle=2,
