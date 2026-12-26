@@ -189,6 +189,7 @@
       "bucket_outer_radius_mm": 775,
       "bucket_width_per_bucket_mm": 1400,
       "exit_support_outer_radius_mm": 735,
+      "bucket_arc_span_degrees": 135,
       "reverse_linkage_angle_deg": 60,
       "primary_actuators_per_engine": 3,
       "air_motor_count": 1,

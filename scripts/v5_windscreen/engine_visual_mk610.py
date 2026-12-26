@@ -38,6 +38,32 @@ def gear_sector_outline_yz(x,center_y,center_z,hub_radius,root_radius,tip_radius
             for angle,radius in outer+inner]
 
 
+def swept_blade_sector_outline_yz(x,center_y,center_z,hub_radius,root_radius,tip_radius,teeth,
+                                 start_degrees,end_degrees,phase=0.,sweep_degrees=6.):
+    if teeth<3 or not 0<hub_radius<root_radius<tip_radius or end_degrees<=start_degrees:
+        raise ValueError((hub_radius,root_radius,tip_radius,teeth,start_degrees,end_degrees))
+    step=2*math.pi/teeth;start=math.radians(start_degrees);end=math.radians(end_degrees)
+    first=math.floor((start-phase)/step)-1;last=math.ceil((end-phase)/step)+1
+    outer=[(start,root_radius)]
+    root_span=.24*step;tip_span=.12*step
+    sweep=min(abs(math.radians(sweep_degrees)),.24*step)
+    for tooth in range(first,last+1):
+        center=phase+(tooth+.5)*step
+        if not start<center<end:continue
+        leading=center-sweep/2;trailing=center+sweep/2
+        for angle,radius in ((leading-root_span/2,root_radius),
+                             (leading-tip_span/2,tip_radius),
+                             (trailing+tip_span/2,tip_radius),
+                             (trailing+root_span/2,root_radius)):
+            if start<angle<end:outer.append((angle,radius))
+    outer.append((end,root_radius))
+    inner_steps=max(12,math.ceil((end-start)/step*2))
+    inner=[(end-(end-start)*index/inner_steps,hub_radius)
+           for index in range(inner_steps+1)]
+    return [(x,center_y+radius*math.cos(angle),center_z+radius*math.sin(angle))
+            for angle,radius in outer+inner]
+
+
 def annular_sector_yz(x,center_y,center_z,inner_radius,outer_radius,start_degrees,end_degrees,count=64):
     if not 0<inner_radius<outer_radius or end_degrees<=start_degrees or count<2:
         raise ValueError((inner_radius,outer_radius,start_degrees,end_degrees,count))
@@ -112,7 +138,11 @@ def solid_count(spec):
             support['inlet']['strut_count']+support['intercase']['strut_count']+
             len(support['bearings'])+len(support['gearboxes'])+1+
             1+combustor['nozzle_count']+diffuser['inner_cone']['segments']+
-            diffuser['vane_count']+1)
+             diffuser['vane_count']+1)
+
+
+def single_type28_solid_count(reverse=False):
+    return 48 if reverse else 47
 
 
 def solid_intervals(spec):

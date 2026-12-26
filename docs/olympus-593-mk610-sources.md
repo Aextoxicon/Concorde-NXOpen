@@ -163,3 +163,15 @@
 - 独立回读：[核心审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-core-audit.json)、[Type 28 状态审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-type28-state-audit-v2.json)、[短舱/机翼间隙审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-cutaway-audit-v2.json)、[整机 NXWCS 审计](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-nxwcs-audit-v2.json)和[V5 驾驶舱回归](../build/v5-engine-cutaway-mk610-type28-final/assembly/mk610-final-v5-audit-v2.json)。核心与罩壳最小间隙 34 mm；Type 28 与 port wing 的最近距离 83.66 mm；无体积干涉。整机 473 个实体、未加载件 0、主窗厚度回读 10 mm。
 
 证据限制：本次详细结构沿用 §4 的 Air France/Rolls-Royce 培训资料二次整理摘要；未取得原始培训手册或工厂 CAD 图。当前资料能支持拓扑/计数，不支持新增结构的具体坐标与尺寸。
+
+## 11. 本地 PDF 复核状态（2026-12-26）
+
+- `docs/AA283_Chapter_04_Turbojet_cycle_Brian_J_Cantwell_Lecture_2024.pdf`：112 页，文本可提取。第 86–89 页出现 Concorde、Olympus 593 和 Concorde 进气道；第 89 页给出讲义中的推力分配背景（起飞/亚音速与 Mach 2 条件）。这是教学背景资料，不是 Mk 610 工厂结构图，未据此增加发动机尺寸。
+- `docs/AE-December-2018-16-Mech-B6.pdf`：22 页，PDF 元数据标题为 `1827_090.pdf`，页面为扫描内容，当前本地文本提取为空。文件身份、图号和发动机结构主张尚未从页面本身核实，暂记 `UNKNOWN`。
+- `docs/dot_10190_DS1.pdf`：443 页，Xerox WorkCentre 扫描件，PDF 没有有用标题，当前文本提取为空。未能从扫描页面确认其所属文件、页码结构或是否含 Olympus 593/Type 28 图纸，暂记 `UNKNOWN`。
+- 通过 `pypdf` 读取了 AE 文件前几页的嵌入图像：第 2–3 页有同一张发动机轴向剖面示意，能直接看出进气/压气机、燃烧室/涡轮、加力段和可变面积喷管的连续顺序。这是 `FACT`（页面可见拓扑），但没有可读尺寸、站位或叶型，不能提升当前 `CAD_PROPOSAL` 尺寸的可信度。
+- AE 第 11 页的嵌入图显示转子/静子叶栅的速度三角形，第 12 页给出转子/静子叶片相对和绝对速度示意，第 15 页显示三维叶片/叶栅的扫掠和扭转，第 17 页显示周向叶栅排列示意。这支持把当前压气机/涡轮的齿形轮廓改成“翼型扫掠视觉提案”，但没有 Mk 610 的级间尺寸、叶片数或真实翼型坐标，因此只能作为 `CAD_PROPOSAL` 表现依据。
+- DOT 文件第 1 页嵌入封面图可以辨认出美国交通部门/项目封面特征，但标题和报告编号在扫描曝光下不可可靠读取；未把它作为发动机结构证据。
+- DOT PDF 的每页通常包含一个可提取的 `XIPLAYER0.jpg` 背景图，但文字/线稿对象多为 JBIG2，当前环境缺少 `jbig2dec`，无法读取这些对象；因此没有把 DOT 页面的潜在内容当成已核实的发动机证据。
+- DOT 第186个 PDF 页面（纸面印刷页码约177）的可提取背景中有两张未标识的环形/发动机部件照片；图注和型号文字属于不可读的 JBIG2 层，无法确认是 Olympus 593、其他发动机还是试验件，记为 `UNKNOWN`，未用于 CAD。
+- 当前环境没有可用的 PDF 页面渲染/OCR链路：文档渲染器拒绝这些 PDF，系统没有 `pdftoppm`、Ghostscript、ImageMagick，Python 环境没有 `fitz` 或 `pdf2image`；隔离浏览器能访问临时 localhost PDF 地址但只显示空白 PDF 插件。因此 AE/DOT 两份扫描件没有被用来修改 CAD，避免把不可读页面当成证据。

@@ -57,6 +57,17 @@ for state in state_names:
               item['size'][1]<=2*proposal['bucket_outer_radius_mm']+.1 and
               item['size'][2]<=2*proposal['bucket_outer_radius_mm']+.1
               for item in bucket_boxes),(state,bucket_boxes,expected_bucket_length))
+    support_boxes=[]
+    for feature in features:
+        if not feature.Name.startswith('Type28SecondaryExitSupport_'):continue
+        feature_bodies=list(feature.GetBodies() or [])
+        check(len(feature_bodies)==1,(state,feature.Name,len(feature_bodies)))
+        low,axes,size=uf.ModlGeneral.AskBoundingBoxExact(feature_bodies[0].Tag,0)
+        check(all(abs(float(axes[i][i])-1.)<1e-6 for i in range(3)),(state,feature.Name,axes))
+        support_boxes.append(dict(name=feature.Name,low=[float(x) for x in low],
+                                  size=[float(x) for x in size]))
+    check(len(support_boxes)==2,(state,'support feature count',len(support_boxes)))
+    check(all(abs(item['size'][0]-30.)<.1 for item in support_boxes),(state,support_boxes))
     boxes=[]
     for index,body in enumerate(bodies,1):
         low,axes,size=uf.ModlGeneral.AskBoundingBoxExact(body.Tag,0)
@@ -65,17 +76,18 @@ for state in state_names:
     low=[min(box[0][axis] for box in boxes) for axis in range(3)]
     high=[max(box[1][axis] for box in boxes) for axis in range(3)]
     check(abs(low[0])<.05 and abs(high[0]-proposal['module_length_mm'])<.05,(state,low,high))
-    check(abs((high[1]-low[1])-published['dual_secondary_width_mm'])<.1,(state,low,high))
+    check((high[1]-low[1])<=published['dual_secondary_width_mm']+.1,(state,low,high))
     check((high[2]-low[2])<=published['dual_secondary_height_mm']+.1,(state,low,high))
     expected_y_low=proposal['engine_center_spacing_mm']/2-published['dual_secondary_width_mm']/2
     expected_y_high=expected_y_low+published['dual_secondary_width_mm']
-    check(abs(low[1]-expected_y_low)<.1 and abs(high[1]-expected_y_high)<.1,(state,low,high))
+    check(low[1]>=expected_y_low-.1 and high[1]<=expected_y_high+.1,(state,low,high))
     manifest=json.loads((assembly/f'CM_L_Type28DualNozzle_{state}-cad-proposal.json').read_text(encoding='utf8'))
     check(manifest['state']==state and manifest['solids']==expected,(state,manifest))
     results[state]=dict(part=part_path.name,solids=len(bodies),feature_count=len(features),
                         state_angle_deg=manifest['bucket_state_angle_deg'],
                         bounds_low=low,bounds_high=high,bounds_size=[b-a for a,b in zip(low,high)],
-                        feature_counts=counts,bucket_boxes=bucket_boxes)
+                        feature_counts=counts,bucket_boxes=bucket_boxes,
+                        support_boxes=support_boxes)
 
 report.write_text(json.dumps(dict(coordinate_system='NX WCS local nozzle modules',
                                   source_facts=dict(width_mm=published['dual_secondary_width_mm'],

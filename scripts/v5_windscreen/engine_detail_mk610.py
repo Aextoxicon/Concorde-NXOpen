@@ -94,14 +94,17 @@ def build_engine_core(out_dir,name='CM_L_EngineCoreMk610',config_path=None):
     extrude(points,p3['length'],'P3AntiIceBleedDuct',129)
 
     for row in spec['compressor_rotors']:
-        points=visual.gear_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['outer_radius'],
-                                             row['root_radius'],row['tip_radius'],row['teeth'],*cut_arc)
+        sweep=5. if row['section']=='LP' else 8.
+        points=visual.swept_blade_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['outer_radius'],
+                                                    row['root_radius'],row['tip_radius'],row['teeth'],
+                                                    *cut_arc,sweep_degrees=sweep)
         extrude(points,row['thickness'],f"Compressor{row['section']}_Rotor_{row['x']:04d}",
                 compressor_color(row))
     for row in spec['compressor_stators']:
-        points=visual.gear_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['stator_bore_radius'],
-                                             row['root_radius'],row['tip_radius'],row['teeth'],
-                                             *cut_arc,phase=.5)
+        sweep=-5. if row['section']=='LP' else -8.
+        points=visual.swept_blade_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['stator_bore_radius'],
+                                                    row['root_radius'],row['tip_radius'],row['teeth'],
+                                                    *cut_arc,phase=.5,sweep_degrees=sweep)
         extrude(points,row['thickness'],f"Compressor{row['section']}_Stator_{row['x']:04d}",
                 compressor_color(row,True))
 
@@ -134,16 +137,17 @@ def build_engine_core(out_dir,name='CM_L_EngineCoreMk610',config_path=None):
 
     turbine_stator_bodies={}
     for row in spec['turbine_stators']:
-        points=visual.gear_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['stator_bore_radius'],
-                                             row['root_radius'],row['tip_radius'],row['teeth'],
-                                             *cut_arc,phase=.5)
+        points=visual.swept_blade_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['stator_bore_radius'],
+                                                    row['root_radius'],row['tip_radius'],row['teeth'],
+                                                    *cut_arc,phase=.5,sweep_degrees=-10.)
         turbine_stator_bodies[row['section']]=extrude(
             points,row['thickness'],f"Turbine{row['section']}_Stator_{row['x']:04d}",
             material['turbine_nimonic_cooled_color'])
     turbine_rotor_bodies={}
     for row in spec['turbine_rotors']:
-        points=visual.gear_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['outer_radius'],
-                                             row['root_radius'],row['tip_radius'],row['teeth'],*cut_arc)
+        points=visual.swept_blade_sector_outline_yz(row['x'],0.,0.,spools[row['section']]['outer_radius'],
+                                                    row['root_radius'],row['tip_radius'],row['teeth'],
+                                                    *cut_arc,sweep_degrees=10.)
         turbine_rotor_bodies[row['section']]=extrude(
             points,row['thickness'],f"Turbine{row['section']}_Rotor_{row['x']:04d}",
             material['turbine_nimonic_cooled_color'])

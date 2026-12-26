@@ -43,6 +43,16 @@ class Mk610VisualTests(unittest.TestCase):
         self.assertLessEqual(max(radii),row['tip_radius']+1e-9)
         self.assertGreaterEqual(min(radii),row['root_radius']-1e-9)
 
+    def test_swept_blade_outline_keeps_proposed_radial_limits(self):
+        row=self.spec['compressor_rotors'][0]
+        points=engine.swept_blade_sector_outline_yz(row['x'],0.,0.,70.,
+                                                     row['root_radius'],row['tip_radius'],
+                                                     row['teeth'],230.,490.,sweep_degrees=5.)
+        self.assertTrue(all(point[0]==row['x'] for point in points))
+        radii=[(y*y+z*z)**.5 for _,y,z in points]
+        self.assertLessEqual(max(radii),row['tip_radius']+1e-9)
+        self.assertGreaterEqual(min(radii),70.-1e-9)
+
     def test_rotor_sector_shares_case_opening_and_keeps_spool_hub(self):
         row=self.spec['compressor_rotors'][0]
         spool=next(item for item in self.spec['spools'] if item['section']==row['section'])

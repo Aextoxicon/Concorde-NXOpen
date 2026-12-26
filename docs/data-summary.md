@@ -77,3 +77,11 @@ V4.3 的 55 个 PRT 和验收没有改动。NXWCS 根装配为 [Concorde_Cockpit
 当前 Mk 610 cutaway 根为 [Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt](../build/v5-engine-cutaway-mk610-type28-final/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_NXWCS.prt)：只剖开左外侧发动机短舱。核心件 133 个实体，含 5 根进气空心支板、6 根中间机匣翼形支板、5 个轴承环示意、双附件箱和 P3 防冰管；环形燃烧室改为内外火焰筒，扩压器含外壳、4 段阶梯内锥、10 片空心叶片及 LP 轴检测环。涡轮冷却孔/槽真实切在各一个代表叶片上（HP 18、LP 8、HP 静子 21 槽），未复制到整圈所有叶片；材料区按公开描述只做显示着色。机匣、转静子、轮鼓和火焰稳定器共用同向 100°剖切缺口。核心与罩壳无干涉，最小间隙 34 mm；整机 473 个实体、未加载件 0，主窗仍为 10 mm。4039 mm 是核心法兰到法兰口径，7112 mm 是整体安装长度口径；当前核心/加力显示段长 5900 mm。公开最大直径 1212 mm 没有套到内部核心壳；455 mm 壳半径是适配短舱窗口的提案尺寸。
 
 同一变体包含 Type 28 双联喷管模块（公开外廓 2800×1550 mm）：主喷管 12 瓣分段、双铲斗、每台 3 个支承销、气动作动器、空气马达和滚珠丝杠显示结构。Ground21 与 Supersonic0 使用来源记录的 21°/0°状态；ReverseProposal 的 60°连杆角是提案，来源只说明铲斗闭合反推。各状态是静态 PRT，没有运动仿真。1330 mm 双喷流中心距用来对齐当前 V5 发动机中心，是 CAD_PROPOSAL；喷管花瓣数量和所有新增零件截面/行程也都是提案。资料质量和尺寸口径见 [Olympus 593 Mk 610 来源汇编](olympus-593-mk610-sources.md)。旧通用 cutaway 与前一 Mk 610 版本均保留。
+
+单台发动机复核文件为 [Concorde_Mk610_SingleEngine_NXWCS.prt](../build/mk610-single-engine-chain-v4/assembly/Concorde_Mk610_SingleEngine_NXWCS.prt)，只含进气道、133实体核心和一台 Ground21 Type 28 喷管；次喷管改为一个带100°剖视口的完整开口扇段主体，空气马达和滚珠丝杠作为独立机构件保留。它用于先检查单台发动机从头到尾的连续链路；双联 Type 28 模块不参与这个单台复核文件。
+
+全机应用版本为 [Concorde_V5_Planar_EngineCutaway_Mk610_SingleEngine_NXWCS.prt](../build/v5-engine-cutaway-mk610-single-aircraft/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_SingleEngine_NXWCS.prt)。它只替换左外侧发动机子装配，其他飞机部件和右侧发动机沿用原平面 V5 依赖；[全机审计](../build/v5-engine-cutaway-mk610-single-aircraft/assembly/single-aircraft-audit-v3.json)确认核心133实体、单台喷管47实体、未加载件为0，V5 主窗回归通过。
+
+外观统一复核版本为 [Concorde_V5_Planar_EngineCutaway_Mk610_OriginalTail_NXWCS.prt](../build/v5-engine-cutaway-mk610-original-tail-aircraft/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_OriginalTail_NXWCS.prt)。该版本只替换左外侧发动机剖切罩壳和内部133实体核心，左右发动机外部喷管全部沿用原 V5 的 `CM_L/CM_R_Nozzle_1/2`，避免左侧 Type 28 提案外廓与右侧原飞机尾段不一致；[统一外观审计](../build/v5-engine-cutaway-mk610-original-tail-aircraft/assembly/original-tail-audit.json)已确认引用加载和核心/罩壳无干涉。
+
+基于 AE 扫描资料第11/15页的叶栅扫掠/扭转示意，另建了[扫掠叶片全机复核版本](../build/v5-engine-cutaway-mk610-original-tail-blade-proposal/assembly/Concorde_V5_Planar_EngineCutaway_Mk610_OriginalTail_NXWCS.prt)。它只改变左剖切核心内部压气机/涡轮行的视觉轮廓，外部喷管和其他飞机部件保持不变；叶片数、翼型、站位和扫掠量仍为 `CAD_PROPOSAL`。[扫掠叶片全机审计](../build/v5-engine-cutaway-mk610-original-tail-blade-proposal/assembly/blade-full-audit.json)通过。

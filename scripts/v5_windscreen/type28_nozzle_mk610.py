@@ -81,9 +81,10 @@ def build_type28_nozzle_state(out_dir,state,name=None,config_path=None):
     hinge_x=float(proposal['bucket_hinge_x']);inner=float(proposal['bucket_inner_radius_mm'])
     outer=float(proposal['bucket_outer_radius_mm']);dual_center=engines[0]+engines[1]/2
     bucket_length=float(proposal['module_length_mm'])-hinge_x
+    bucket_span=float(proposal['bucket_arc_span_degrees'])
     for bucket in range(2):
-        if bucket==0:start,end=-90.+angle,90.+angle
-        else:start,end=90.-angle,270.-angle
+        center_angle=(90. if bucket==0 else 270.)+angle
+        start,end=center_angle-bucket_span/2,center_angle+bucket_span/2
         points=visual.annular_sector_yz(hinge_x,dual_center,0.,inner,outer,start,end)
         extrude(points,bucket_length,f"SecondaryClamshellBucket_{bucket+1}",186,(1.,0.,0.))
 
